@@ -19,18 +19,19 @@ sh tool/check_layers.sh   # the layer rule — prints nothing
 Demo mode (no network): in `lib/main.dart` swap the two `repo` lines and
 uncomment the `fake_user_repository.dart` import.
 
+
 ## Quality checklist
 
 ```
 $ flutter analyze
 Analyzing practice_13...                                        
-No issues found! (ran in 1.5s)
+No issues found! (ran in 1.7s)
 
 $ dart format .
-Formatted 42 files (13 changed) in 0.13 seconds.
+Formatted 42 files (0 changed) in 0.10 seconds.
 
 $ flutter test
-Building native assets failed. See the logs for more details.
+00:00 +10: All tests passed!
 
 $ sh tool/check_layers.sh
 (no output)
