@@ -1,17 +1,20 @@
-# users_api
+# users_api — Practice 13: Where Things Go
 
-A new Flutter project.
+The users app from Practices 11–12, reorganised: feature-first folders,
+every repository behind an interface with a real and a fake
+implementation, tests for every rule, small widgets.
 
-## Getting Started
+**Dependencies point down:** screens watch models, models use
+repositories, repositories touch the world — and never up.
 
-This project is a starting point for a Flutter application.
+## Run
 
-A few resources to get you started if this is your first Flutter project:
+```
+flutter pub get
+flutter run            # real server
+flutter test           # unit + widget tests, offline, a few seconds
+sh tool/check_layers.sh   # the layer rule — prints nothing
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Demo mode (no network): in `lib/main.dart` swap the two `repo` lines and
+uncomment the `fake_user_repository.dart` import.
