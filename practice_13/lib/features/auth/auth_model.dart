@@ -1,16 +1,11 @@
 import 'package:flutter/foundation.dart';
 
 import '../../core/storage/secure_store.dart';
+import 'invalid_credentials_exception.dart';
 
-class InvalidCredentialsException implements Exception {
-  const InvalidCredentialsException();
-
-  @override
-  String toString() => 'InvalidCredentialsException';
-}
-
-
+/// A fake login with a real secure store.
 class AuthModel extends ChangeNotifier {
+  /// [token] is read from the secure store in main() before runApp.
   AuthModel(this._store, {this._token});
 
   final SecureStore _store;
@@ -19,8 +14,10 @@ class AuthModel extends ChangeNotifier {
 
   bool get signedIn => _token != null;
 
+  /// Only for the debug "Copy token" button. Never print it.
   String? get token => _token;
 
+  /// Fake: any password of 8+ characters returns `tok_<hash>` after 1 s.
   Future<void> login(String email, String password) async {
     busy = true;
     notifyListeners();

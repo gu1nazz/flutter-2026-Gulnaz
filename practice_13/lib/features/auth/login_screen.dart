@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../users/users_model.dart';
 import 'auth_model.dart';
+import 'invalid_credentials_exception.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
