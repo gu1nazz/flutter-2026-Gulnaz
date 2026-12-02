@@ -83,35 +83,39 @@ Extracted from `users_screen.dart`: `UsersBody`, `UsersContent`,
 ## Level 5: reading a trace
 
 Planted: `'lat': -37.3159` (a number) for user 1 in `FakeUserRepository`,
-app run in demo mode.
+app run in demo mode. The screen showed **"0 users"** and the empty state:
+the `TypeError` is not an `ApiException`, so `UsersModel.load` did not
+catch it — it escaped as an unhandled exception.
 
-> Replace the trace below with YOUR output from the Run console —
-> the line and column numbers must be yours.
+My real output from the Run console (screenshot: `screenshot_trace.png`):
 
 ```
-Unhandled Exception: type 'double' is not a subtype of type 'String' in type cast   ← ① the message
-#0      new Geo.fromJson (package:users_api/features/users/user.dart:9:33)            ← ② my first frame: line 9, column 33
-#1      new Address.fromJson (package:users_api/features/users/user.dart:31:14)
-#2      new User.fromJson (package:users_api/features/users/user.dart:74:16)
-#3      FakeUserRepository._users (package:users_api/features/users/fake_user_repository.dart:63:59)
-#4      FakeUserRepository.getAll (package:users_api/features/users/fake_user_repository.dart:69:31)
-<asynchronous suspension>                                                            ← ③ the path down…
-#5      UsersModel.load (package:users_api/features/users/users_model.dart:37:22)    ← …to UsersModel.load
-<asynchronous suspension>
+E/flutter: Unhandled Exception: type 'double' is not a subtype of type 'String' in type cast   ← ① the message
+E/flutter: #0  new Geo.fromJson (package:users_api/features/users/user.dart:8:35)            ← ② my first frame
+E/flutter: #1  new Address.fromJson (package:users_api/features/users/user.dart:35:14)
+E/flutter: #2  new User.fromJson (package:users_api/features/users/user.dart:91:24)
+E/flutter: #3  FakeUserRepository._users (package:users_api/features/users/fake_user_repository.dart:65:58)
+E/flutter: #4  FakeUserRepository.getAll (package:users_api/features/users/fake_user_repository.dart:71:20)
+E/flutter: <asynchronous suspension>                                                       ← ③ the path down…
+E/flutter: #5  UsersModel.load (package:users_api/features/users/users_model.dart)         ← …to UsersModel.load
 ```
 
 - **① Message:** the JSON had a `double` where the code said `as String`.
-- **② First frame:** `Geo.fromJson`, `user.dart` line 9, column 33 — the
-  `json['lat'] as String` cast.
-- **③ Path:** Geo ← Address ← User ← FakeUserRepository.getAll ←
-  `<asynchronous suspension>` ← UsersModel.load.
+- **② First frame:** `Geo.fromJson`, `user.dart` **line 8, column 35** —
+  the `json['lat'] as String` cast. It is the first frame in MY code
+  (`package:users_api/...`), not in the framework.
+- **③ Path:** `Geo.fromJson` ← `Address.fromJson` (35:14) ←
+  `User.fromJson` (91:24) ← `FakeUserRepository._users` (65:58) ←
+  `FakeUserRepository.getAll` (71:20) ← `<asynchronous suspension>` ←
+  `UsersModel.load`.
 - **The data that went in:** field `address.geo.lat` of user 1 (Leanne
   Graham) was `-37.3159` (a number) instead of `"-37.3159"` (a String).
 - **Why #0 is the right place to throw and the wrong place to fix:** the
   cast is the contract, so it must throw where the wrong type arrives; but
-  the server broke the contract, so the fix belongs in the repository, which
-  maps the `TypeError` to `BadResponseException` and lets the screen show
-  the generic error instead of crashing.
+  the server broke the contract, so the fix belongs in the repository:
+  `HttpUserRepository._parse` maps the `TypeError` to
+  `BadResponseException`, and the screen shows the generic error instead of
+  "0 users".
 - Reproduced in `user_test.dart` (`Geo.fromJson` throws `TypeError`) and
   fixed at the repository level in `user_repository_test.dart`
   (`getAll` throws `BadResponseException`). Planted value removed.
