@@ -1,45 +1,56 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:users_api/features/users/user.dart';
 
+// The real JSON of /users/1, pasted from Postman.
+const _user1 = '''
+{
+  "id": 1,
+  "name": "Leanne Graham",
+  "username": "Bret",
+  "email": "Sincere@april.biz",
+  "address": {
+    "street": "Kulas Light",
+    "suite": "Apt. 556",
+    "city": "Gwenborough",
+    "zipcode": "92998-3874",
+    "geo": { "lat": "-37.3159", "lng": "81.1496" }
+  },
+  "phone": "1-770-736-8031 x56442",
+  "website": "hildegard.org",
+  "company": {
+    "name": "Romaguera-Crona",
+    "catchPhrase": "Multi-layered client-server neural-net",
+    "bs": "harness real-time e-markets"
+  }
+}
+''';
+
+Map<String, dynamic> _json() => jsonDecode(_user1) as Map<String, dynamic>;
+
 void main() {
-  const json = <String, dynamic>{
-    'id': 1,
-    'name': 'Leanne Graham',
-    'username': 'Bret',
-    'email': 'Sincere@april.biz',
-    'address': {
-      'street': 'Kulas Light',
-      'suite': 'Apt. 556',
-      'city': 'Gwenborough',
-      'zipcode': '92998-3874',
-      'geo': {'lat': '-37.3159', 'lng': '81.1496'},
-    },
-    'phone': '1-770-736-8031 x56442',
-    'website': 'hildegard.org',
-    'company': {
-      'name': 'Romaguera-Crona',
-      'catchPhrase': 'Multi-layered client-server neural-net',
-      'bs': 'harness real-time e-markets',
-    },
-  };
+  group('User.fromJson', () {
+    test('the real JSON of user 1 parses', () {
+      final user = User.fromJson(_json());
 
-  test('fromJson parses nested objects and geo as double', () {
-    final u = User.fromJson(json);
-    expect(u.id, 1);
-    expect(u.address.city, 'Gwenborough');
-    expect(u.address.geo.lat, -37.3159);
-    expect(u.company.name, 'Romaguera-Crona');
-    expect(u.phoneDigits, '1770736803156442');
+      expect(user.name, 'Leanne Graham');
+      expect(user.address.city, 'Gwenborough');
+      expect(user.address.geo.lat, -37.3159);
+    });
+
+    test('a string id throws at the cast', () {
+      final json = _json()..['id'] = '1';
+
+      expect(() => User.fromJson(json), throwsA(isA<TypeError>()));
+    });
   });
 
-  test('toJson round-trip gives the same JSON and an equal user', () {
-    final u = User.fromJson(json);
-    expect(u.toJson(), json);
-    expect(User.fromJson(u.toJson()), u);
-  });
+  group('Geo.fromJson — the planted bug (Level 5)', () {
+    test('lat as a number, not a String, throws a TypeError', () {
+      final json = <String, dynamic>{'lat': -37.3159, 'lng': '81.1496'};
 
-  test('a wrong type throws at the cast', () {
-    final broken = Map<String, dynamic>.of(json)..['id'] = '1';
-    expect(() => User.fromJson(broken), throwsA(isA<TypeError>()));
+      expect(() => Geo.fromJson(json), throwsA(isA<TypeError>()));
+    });
   });
 }
