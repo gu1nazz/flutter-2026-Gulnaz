@@ -18,9 +18,7 @@ class UserTile extends StatelessWidget {
       subtitle: Text(city.isEmpty ? user.email : '${user.email} · $city'),
       trailing: const Icon(Icons.chevron_right),
       onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => UserDetailScreen(user: user),
-        ),
+        MaterialPageRoute<void>(builder: (_) => UserDetailScreen(user: user)),
       ),
     );
   }

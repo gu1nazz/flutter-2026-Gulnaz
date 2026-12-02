@@ -10,9 +10,9 @@ class OfflineView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MessageView(
-        icon: Icons.wifi_off,
-        title: 'No connection',
-        subtitle: 'Check the network and try again.',
-        onRetry: onRetry,
-      );
+    icon: Icons.wifi_off,
+    title: 'No connection',
+    subtitle: 'Check the network and try again.',
+    onRetry: onRetry,
+  );
 }

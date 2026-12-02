@@ -25,19 +25,21 @@ class UsersBody extends StatelessWidget {
     // Exhaustive: ApiException is sealed, so no default.
     return switch (m.error) {
       null => UsersContent(
-          users: m.items,
-          city: city,
-          fromCache: m.fromCache,
-          onRefresh: m.load,
-        ),
+        users: m.items,
+        city: city,
+        fromCache: m.fromCache,
+        onRefresh: m.load,
+      ),
       NoConnectionException() => OfflineView(onRetry: m.load),
       NotFoundException() || UnauthorizedException() => const MessageView(
-          icon: Icons.block,
-          title: 'Request rejected',
-          subtitle: 'The server said no (4xx).',
-        ),
-      ServerException(:final status) =>
-        ServerErrorView(status: status, onRetry: m.load),
+        icon: Icons.block,
+        title: 'Request rejected',
+        subtitle: 'The server said no (4xx).',
+      ),
+      ServerException(:final status) => ServerErrorView(
+        status: status,
+        onRetry: m.load,
+      ),
       BadResponseException() => const GenericErrorView(),
     };
   }

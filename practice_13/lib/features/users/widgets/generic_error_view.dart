@@ -8,8 +8,8 @@ class GenericErrorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const MessageView(
-        icon: Icons.bug_report,
-        title: 'Something went wrong',
-        subtitle: 'Could not read the server response.',
-      );
+    icon: Icons.bug_report,
+    title: 'Something went wrong',
+    subtitle: 'Could not read the server response.',
+  );
 }

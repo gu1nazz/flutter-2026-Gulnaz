@@ -67,7 +67,6 @@ class _NewUserScreenState extends State<NewUserScreen> {
       navigator.pop();
       messenger.showSnackBar(SnackBar(content: Text('Created ${draft.name}')));
     } on ApiException catch (e) {
-
       final text = switch (e) {
         NoConnectionException() => 'No connection — try again',
         ServerException(:final status) => 'Server error ($status)',

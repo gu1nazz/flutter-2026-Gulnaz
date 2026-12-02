@@ -12,6 +12,7 @@ import 'features/users/user_repository.dart';
 import 'features/users/users_cache.dart';
 import 'features/users/users_model.dart';
 import 'features/users/users_screen.dart';
+
 // Demo mode (no network): uncomment this import and the Fake line below.
 // import 'features/users/fake_user_repository.dart';
 
@@ -47,19 +48,11 @@ Future<void> main() async {
     MultiProvider(
       providers: [
         ChangeNotifierProvider(
-          create: (_) => SettingsModel(
-            prefs,
-            dark: dark,
-            city: city,
-            avatarPath: avatar,
-          ),
+          create: (_) =>
+              SettingsModel(prefs, dark: dark, city: city, avatarPath: avatar),
         ),
-        ChangeNotifierProvider(
-          create: (_) => AuthModel(store, token: token),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => UsersModel(repo)..load(),
-        ),
+        ChangeNotifierProvider(create: (_) => AuthModel(store, token: token)),
+        ChangeNotifierProvider(create: (_) => UsersModel(repo)..load()),
       ],
       child: const App(),
     ),

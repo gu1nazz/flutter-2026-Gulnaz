@@ -14,9 +14,9 @@ class ServerErrorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MessageView(
-        icon: Icons.cloud_off,
-        title: 'Server error',
-        subtitle: 'The server is having trouble ($status).',
-        onRetry: onRetry,
-      );
+    icon: Icons.cloud_off,
+    title: 'Server error',
+    subtitle: 'The server is having trouble ($status).',
+    onRetry: onRetry,
+  );
 }

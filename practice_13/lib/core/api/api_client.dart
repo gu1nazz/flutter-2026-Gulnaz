@@ -9,7 +9,6 @@ import 'package:http/http.dart' as http;
 import '../storage/secure_store.dart';
 import 'api_exception.dart';
 
-
 export 'package:http/http.dart' show Client;
 
 class ApiClient {
@@ -59,7 +58,6 @@ class ApiClient {
     try {
       final response = await call().timeout(_timeout);
       if (kDebugMode) {
-
         log(
           '${response.request?.method} ${response.request?.url} '
           '→ ${response.statusCode}',
@@ -74,7 +72,6 @@ class ApiClient {
       _logError(e);
       throw const NoConnectionException();
     } on http.ClientException catch (e) {
-
       _logError(e);
       throw const NoConnectionException();
     }

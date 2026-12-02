@@ -2,14 +2,12 @@ sealed class ApiException implements Exception {
   const ApiException();
 }
 
-
 class NoConnectionException extends ApiException {
   const NoConnectionException();
 
   @override
   String toString() => 'NoConnectionException';
 }
-
 
 class ServerException extends ApiException {
   const ServerException(this.status);
@@ -19,7 +17,6 @@ class ServerException extends ApiException {
   @override
   String toString() => 'ServerException($status)';
 }
-
 
 class NotFoundException extends ApiException {
   const NotFoundException();
@@ -34,7 +31,6 @@ class UnauthorizedException extends ApiException {
   @override
   String toString() => 'UnauthorizedException';
 }
-
 
 class BadResponseException extends ApiException {
   const BadResponseException([this.detail]);
