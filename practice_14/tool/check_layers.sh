@@ -12,4 +12,7 @@ grep -rl "package:flutter/material" lib/ | grep -e _model.dart -e _repository.da
 # 3. HttpUserRepository is constructed only in main.dart
 grep -rn "HttpUserRepository(" lib/ | grep -v -e "^lib/main.dart" -e "http_user_repository.dart"
 
+# 4. (Practice 14) fromEnvironment only in lib/core/env.dart
+grep -rn "fromEnvironment" lib/ | grep -v "^lib/core/env.dart"
+
 exit 0

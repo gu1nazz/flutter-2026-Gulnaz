@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -5,6 +6,8 @@ import '../auth/auth_model.dart';
 import '../profile/profile_screen.dart';
 import '../users/users_model.dart';
 import 'settings_model.dart';
+import 'widgets/about_tile.dart';
+import 'widgets/dev_host_tile.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -12,8 +15,8 @@ class SettingsScreen extends StatelessWidget {
   Future<void> _signOut(BuildContext context) async {
     final auth = context.read<AuthModel>();
     final navigator = Navigator.of(context);
-    await auth.logout();
-    navigator.popUntil((route) => route.isFirst);
+    await auth.logout(); // deletes the token from the secure store
+    navigator.popUntil((route) => route.isFirst); // back to the login screen
   }
 
   @override
@@ -63,6 +66,10 @@ class SettingsScreen extends StatelessWidget {
             title: const Text('Sign out'),
             onTap: () => _signOut(context),
           ),
+          const Divider(),
+          const AboutTile(),
+          // Never visible in a release build.
+          if (kDebugMode) const DevHostTile(),
         ],
       ),
     );
