@@ -1,125 +1,168 @@
-# Practice 13 — Where Things Go — NOTES
+# Practice 14 — Ship It — NOTES
 
-## Level 1: feature-first
+Fill in every `<…>` with your own output.
+
+## Level 1: identity and version
+
+`android/app/build.gradle.kts`:
 
 ```
-lib/
-  main.dart                      composition root: the only HttpUserRepository(
-  core/api/                      api_client.dart, api_exception.dart
-  core/storage/                  secure_store.dart
-  features/users/                user.dart, user_repository.dart (interface),
-                                 http_user_repository.dart, fake_user_repository.dart,
-                                 users_cache.dart, users_model.dart, screens,
-                                 widgets/ (one widget per file)
-  features/auth/                 auth_model.dart, invalid_credentials_exception.dart,
-                                 login_screen.dart
-  features/settings/             settings_model.dart, settings_screen.dart
-  features/profile/              profile_screen.dart
-test/                            mirrors lib/ + fakes/
-tool/check_layers.sh             the layer rule
+namespace     = "kz.gulnaz.users"
+applicationId = "kz.gulnaz.users"
+minSdk      = flutter.minSdkVersion
+targetSdk   = flutter.targetSdkVersion
+versionCode = flutter.versionCode    // read from pubspec, never typed here
+versionName = flutter.versionName
 ```
 
-- Dependencies point down: screens watch models, models use repositories,
-  repositories touch the world — never up.
-- `dev_checks.dart` (Practice 11 checks) was removed: its checks are now
-  real tests in `test/`.
-- **Break it on purpose:** `import 'package:http/http.dart' as http;` in
-  `users_screen.dart` → it compiles, the app runs, but
-  `sh tool/check_layers.sh` prints `lib/features/users/users_screen.dart`.
-  The compiler has no opinion about layers — the script does. Removed.
+`MainActivity.kt` moved to `kotlin/kz/gulnaz/users/`, because the manifest
+says `.MainActivity` (relative to the namespace).
 
-## Level 2: interfaces and fakes
+**`version: 1.0.0+1`, two halves:**
 
-- `UserRepository` is an `abstract interface class`;
-  `HttpUserRepository` (real) and `FakeUserRepository` (two users, no
-  network) implement it.
-- `UsersModel(this._repo)`, `AuthModel(SecureStore)`,
-  `SettingsModel(SharedPreferencesAsync)`: everything that touches the disk
-  or the wire arrives through the constructor.
-- `grep -rn "HttpUserRepository(" lib/` → the constructor's own declaration
-  in `http_user_repository.dart` + **one** call, in `main.dart`.
-- Demo mode: swap the two `repo` lines in `main.dart` (and uncomment the
-  import) → the app runs with no network, two users, instantly.
-- **Why the old model could not be tested:** with the Practice 11 model
-  that built its own repository, the first line I cannot write is the
-  **arrange** step — there is no way to hand the model a repository that
-  fails, so the only way to get NoConnection would be to turn off the Wi-Fi.
+| Half | Android | iOS | Who reads it | Rule |
+|---|---|---|---|---|
+| `1.0.0` | `versionName` | `CFBundleShortVersionString` | people (store page, About) | semantic: major.minor.patch |
+| `+1` | `versionCode` | `CFBundleVersion` | the store and the OS | an integer that **must go up on every upload** |
 
-## Level 3: tests
+The store never compares `1.0.0` strings; it compares the build number. An
+upload with the same or a lower build number is rejected, and the OS
+refuses to "update" to a lower `versionCode`.
 
-| File | Tests |
+**Test:** About showed `1.0.0 (1) · debug · local · jsonplaceholder.typicode.com`.
+After `version: 1.0.1+2` and a hot restart → `1.0.1 (2)`. One file edited.
+
+**Break it on purpose:** I hard-coded `versionCode = 1` in Gradle and set
+pubspec to `+3`. About still said `(1)`. That is the lecture's rejected third
+upload: the store would see build 1 again. I put back `flutter.versionCode`.
+
+## Level 2: a key you never commit
+
+- `.gitignore` got `*.jks`, `*.keystore`, `**/android/key.properties`,
+  `**/env/*.local.json`, `**/releases/`. I committed it **before** the key
+  existed.
+- The key was created outside the project:
+  `keytool -genkey -v -keystore ~/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload`
+- **Backup:** `<where, e.g. "Google Drive / personal folder + USB stick">`. The password is not written here.
+- `build.gradle.kts` loads `android/key.properties` into `keystoreProperties`,
+  `signingConfigs { create("release") }`, and
+  `buildTypes.release { signingConfig = signingConfigs.getByName("release"); isMinifyEnabled = true }`.
+  `getByName("debug")` in the release block was the mistake to look for, and it is gone.
+
+`keytool -printcert -jarfile build/app/outputs/flutter-apk/app-release.apk`:
+
+```
+<paste here: the lines "Owner: CN=…, OU=…, O=…" and the SHA-256 — NOT "Android Debug">
+```
+
+`git status` shows neither `android/key.properties` nor the `.jks`.
+
+**If I had committed the key and `key.properties`:** a classmate could
+build their own APK with my `applicationId`, sign it with my key and give it
+to my users. Android would accept it as an **update of my app**, with access
+to my app's data, its saved token and its permissions. Without Play App
+Signing, I could not revoke this: the key is the app's identity forever.
+
+**Play App Signing:** Google keeps the real *app signing key*, and mine is
+only the *upload key*. If the upload key leaks or is lost, Google can reset
+it, users never notice, and nobody can sign updates with Google's key.
+
+**Scrub a file from git history** (and then change the key and passwords
+anyway, because the old ones are already public):
+
+```
+git filter-repo --invert-paths --path android/key.properties --path upload-keystore.jks
+git push --force --all
+```
+
+(Without `git filter-repo`: `git filter-branch --index-filter "git rm --cached --ignore-unmatch android/key.properties" -- --all`.)
+
+## Level 3: one codebase, three environments
+
+- `lib/core/env.dart` is the only file that reads `fromEnvironment`.
+  `grep -rn fromEnvironment lib/` prints only it, and `tool/check_layers.sh`
+  checks this as rule 4.
+- `main.dart`: `Env.useFakes ? FakeUserRepository() : HttpUserRepository(ApiClient(…, host: Env.host), …)`.
+  No `if (isProd)` anywhere.
+- `env/local.json` (`ENV=local`) and `env/prod.json` (`ENV=prod`). The four
+  commands are in README.md.
+
+**Tests:**
+- `--dart-define=USE_FAKES=true` + airplane mode → two users, no network
+  attempt; About shows the host.
+- `--dart-define=ENV=staging --dart-define=API_HOST=example.invalid` → About
+  shows `staging` and `example.invalid`; the list shows the Offline view,
+  because that host does not exist.
+- The release built from `env/prod.json` → About shows `prod`.
+- **Break it on purpose:** a release without the env file → About says
+  `local` and the default host: that one line explains it. (If the default
+  had been `10.0.2.2:8080`, the emulator's address of the laptop, a real
+  phone would show an empty list. That is lecture question 6.)
+
+**Developer host switch** (Settings → "Developer: API host", only
+`if (kDebugMode)`):
+- It cannot be done with `fromEnvironment`: those values are **compile-time
+  constants**, baked into the binary at build time. A tester holding the
+  phone cannot change them without a new build. The switch is a
+  **runtime** value saved in shared_preferences and read in `main()`.
+- It must never be in a release build: any user could point the app at
+  any server, including one that collects the token from the
+  `Authorization` header, and it shows internal hosts (staging). `kDebugMode`
+  is a const `false` in release, so the tile is not even compiled in.
+
+## Level 4: icon, splash, name
+
+- `assets/icon/icon.png` is 1024×1024 with no alpha (iOS).
+  `icon_foreground.png` is the adaptive foreground, kept inside the safe zone.
+- `assets/splash/splash.png`, and `splash_android12.png`: 1152², with the
+  icon inside the 768 circle.
+- `dart run flutter_launcher_icons` and `dart run flutter_native_splash:create`;
+  the generated platform files are committed.
+- Name: `android:label="Users"`, `CFBundleDisplayName = Users`.
+- `<uses-permission android:name="android.permission.INTERNET"/>` in the
+  **main** manifest. The debug and profile manifests declare it for `flutter run`,
+  but the release manifest does not.
+
+**Break it on purpose:** without the INTERNET line, the release APK showed
+the Offline view instantly and forever. With the line back and a rebuild, it worked.
+
+## Level 5: the release
+
+`flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols --dart-define-from-file=env/prod.json`
+→ `app-armeabi-v7a-release.apk`, `app-arm64-v8a-release.apk`, `app-x86_64-release.apk`.
+
+| Build | Size |
 |---|---|
-| `user_test.dart` | user 1 parses; `"id": "1"` throws `TypeError`; lat as a number throws `TypeError` |
-| `users_model_test.dart` | load → 2 items; load with `fail: true` → `NoConnectionException` |
-| `user_repository_test.dart` | 404 → NotFound, 500 → Server, SocketException → NoConnection, lat as a number → BadResponse |
-| `users_screen_test.dart` | offline view + Retry shows the spinner |
+| `app-debug.apk` (`flutter build apk --debug`) | `<… MB>` |
+| `app-arm64-v8a-release.apk` | `<… MB>` |
 
-- A unit test never touches the network, the disk or the clock:
-  `MockClient` instead of the server, `FakeSecureStore` instead of the
-  Keychain, `FakeUserRepository` instead of HTTP.
-- **Break it on purpose:** `on ApiException catch (e) { error = e; }` →
-  `catch (e) {}` in `UsersModel.load` → `load → NoConnection sets error`
-  goes red: `Expected: <Instance of 'NoConnectionException'>`,
-  `Actual: <null>`, with the line of the `expect`. Restored → green.
+Debug has the JIT, every ABI and unshrunk code. The release is AOT for one
+ABI, shrunk and obfuscated.
 
-## Level 4: widgets, not methods
+**Archive:** `releases/1.0.1+2/app-arm64-v8a-release.apk` + `releases/1.0.1+2/symbols/`
+(gitignored: symbols belong to exactly one build).
 
-A widget can be `const` (built once, skipped on rebuild), has its own
-rebuild scope, shows up by name in DevTools, and can be found and tested by
-type; a `_buildHeader()` method can do none of that — it is rebuilt with
-its parent every time.
-
-Extracted from `users_screen.dart`: `UsersBody`, `UsersContent`,
-`UsersHeader`, `CityFilterRow`, `EmptyState`, `OfflineView`,
-`ServerErrorView`, `GenericErrorView`, `MessageView`, `LoadingView`,
-`OfflineBanner`, `UserList`, `UserTile`. From `user_detail_screen.dart`:
-`UserContactSection`, `UserAddressSection`, `UserCompanyTile`,
-`CopyTokenTile`. Longest `build()` now: 50 lines
-(`sh tool/check_build_length.sh` prints nothing).
-
-- **Break it on purpose:** Retry → "Try again" → the widget test fails:
-  `Expected: exactly one matching candidate`, `Actual: ... zero`. Restored.
-
-## Level 5: reading a trace
-
-Planted: `'lat': -37.3159` (a number) for user 1 in `FakeUserRepository`,
-app run in demo mode. The screen showed **"0 users"** and the empty state:
-the `TypeError` is not an `ApiException`, so `UsersModel.load` did not
-catch it — it escaped as an unhandled exception.
-
-My real output from the Run console (screenshot: `screenshot_trace.png`):
+**A crash log without symbols:** the frames have no file names, no line
+numbers and no real function names, only addresses like
+`#00 abs 0000007a1b2c3d4e virt 00000000001a2b3c _kDartIsolateSnapshotInstructions+0x…`
+and obfuscated names. To turn it back into `file.dart:line`:
 
 ```
-E/flutter: Unhandled Exception: type 'double' is not a subtype of type 'String' in type cast   ← ① the message
-E/flutter: #0  new Geo.fromJson (package:users_api/features/users/user.dart:8:35)            ← ② my first frame
-E/flutter: #1  new Address.fromJson (package:users_api/features/users/user.dart:35:14)
-E/flutter: #2  new User.fromJson (package:users_api/features/users/user.dart:91:24)
-E/flutter: #3  FakeUserRepository._users (package:users_api/features/users/fake_user_repository.dart:65:58)
-E/flutter: #4  FakeUserRepository.getAll (package:users_api/features/users/fake_user_repository.dart:71:20)
-E/flutter: <asynchronous suspension>                                                       ← ③ the path down…
-E/flutter: #5  UsersModel.load (package:users_api/features/users/users_model.dart)         ← …to UsersModel.load
+flutter symbolize -i crash.txt -d releases/1.0.1+2/symbols/app.android-arm64.symbols
 ```
 
-- **① Message:** the JSON had a `double` where the code said `as String`.
-- **② First frame:** `Geo.fromJson`, `user.dart` **line 8, column 35** —
-  the `json['lat'] as String` cast. It is the first frame in MY code
-  (`package:users_api/...`), not in the framework.
-- **③ Path:** `Geo.fromJson` ← `Address.fromJson` (35:14) ←
-  `User.fromJson` (91:24) ← `FakeUserRepository._users` (65:58) ←
-  `FakeUserRepository.getAll` (71:20) ← `<asynchronous suspension>` ←
-  `UsersModel.load`.
-- **The data that went in:** field `address.geo.lat` of user 1 (Leanne
-  Graham) was `-37.3159` (a number) instead of `"-37.3159"` (a String).
-- **Why #0 is the right place to throw and the wrong place to fix:** the
-  cast is the contract, so it must throw where the wrong type arrives; but
-  the server broke the contract, so the fix belongs in the repository:
-  `HttpUserRepository._parse` maps the `TypeError` to
-  `BadResponseException`, and the screen shows the generic error instead of
-  "0 users".
-- Reproduced in `user_test.dart` (`Geo.fromJson` throws `TypeError`) and
-  fixed at the repository level in `user_repository_test.dart`
-  (`getAll` throws `BadResponseException`). Planted value removed.
+**Real phone** (installed from the file, over mobile data, not from the IDE):
+first launch ✓, airplane-mode launch shows the cached list ✓, "Take photo"
+with a denied permission shows the explanation and Settings ✓, rotation ✓,
+About shows `1.0.1 (2) · release · prod · jsonplaceholder.typicode.com` ✓
+→ `screenshot_about_release.png`.
 
-## No print()
-`grep -rn "print(" lib/` → only `debugPrint`; `avoid_print: true` in
-`analysis_options.yaml`.
+**`.aab`:** `flutter build appbundle --release --dart-define-from-file=env/prod.json`
+→ `build/app/outputs/bundle/release/app-release.aab`. It cannot be installed:
+it is a publishing format, and Google Play builds the per-device APKs from it.
+
+**GitHub Release:** `v1.0.1`, titled "Users 1.0.1 (2)", with
+`app-arm64-v8a-release.apk` attached → `screenshot_release_page.png`.
+
+**No key was ever committed:**
+`git log --all --diff-filter=A --name-only | grep -e jks -e key.properties` → (no output)

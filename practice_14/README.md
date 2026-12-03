@@ -1,38 +1,70 @@
-# users_api — Practice 13: Where Things Go
+# Users — Practice 14: Ship It
 
-The users app from Practices 11–12, reorganised: feature-first folders,
-every repository behind an interface with a real and a fake
-implementation, tests for every rule, small widgets.
+The users app from Practices 11–13, ready to leave the laptop: a signed
+release APK with its own id (`kz.gulnaz.users`), name, icon and splash, a
+version the store accepts, the API host baked in at build time, and an
+About screen that says which build you are holding.
 
-**Dependencies point down:** screens watch models, models use
-repositories, repositories touch the world — and never up.
+**Try it on your phone:** download `app-arm64-v8a-release.apk` from the
+[GitHub Release v1.0.1](../../releases) and open it on an Android phone.
 
-## Run
-
-```
-flutter pub get
-flutter run            # real server
-flutter test           # unit + widget tests, offline, a few seconds
-sh tool/check_layers.sh   # the layer rule — prints nothing
-```
-
-Demo mode (no network): in `lib/main.dart` swap the two `repo` lines and
-uncomment the `fake_user_repository.dart` import.
-
-
-## Quality checklist
+## Run and build — four ways
 
 ```
-$ flutter analyze
-Analyzing practice_13...                                        
-No issues found! (ran in 1.7s)
-
-$ dart format .
-Formatted 42 files (0 changed) in 0.10 seconds.
-
-$ flutter test
-00:00 +10: All tests passed!
-
-$ sh tool/check_layers.sh
-(no output)
+flutter run                                              # defaults: local, public host
+flutter run --dart-define=USE_FAKES=true                 # no network at all: two fake users
+flutter run --dart-define-from-file=env/local.json       # local environment from a file
+flutter build apk --release --dart-define-from-file=env/prod.json   # production
 ```
+
+Staging-style, from the command line:
+
+```
+flutter run --dart-define=ENV=staging --dart-define=API_HOST=example.invalid
+```
+
+`lib/core/env.dart` is the only file that reads these values
+(`grep -rn fromEnvironment lib/` prints only that file).
+
+## The release
+
+```
+flutter build apk --release --split-per-abi --obfuscate \
+  --split-debug-info=build/symbols --dart-define-from-file=env/prod.json
+flutter build appbundle --release --dart-define-from-file=env/prod.json
+```
+
+- `build/app/outputs/flutter-apk/app-arm64-v8a-release.apk` → the phone
+- `build/symbols/` → archived next to the APK in `releases/<version>/`
+  (outside git — symbols belong to one build)
+- `.aab` → for Google Play only; it cannot be installed directly
+
+## Signing (no secrets in this repo)
+
+The upload key lives outside the project (`~/upload-keystore.jks`).
+`android/key.properties` points to it and is gitignored, like `*.jks` and
+`*.keystore`. Template:
+
+```
+storePassword=<password>
+keyPassword=<password>
+keyAlias=upload
+storeFile=/Users/<you>/upload-keystore.jks
+```
+
+## Pre-release checklist — the fourteen boxes
+
+- [ ] 1. **Identity:** `applicationId = "kz.gulnaz.users"`, reverse-domain, not `com.example` — `android/app/build.gradle.kts`
+- [ ] 2. **Version bumped:** `version: 1.0.1+2` in pubspec; Gradle reads `flutter.versionCode` / `flutter.versionName` — About shows `1.0.1 (2)`
+- [ ] 3. **Signed with my upload key**, not the debug key — `keytool -printcert` output in NOTES.md
+- [ ] 4. **Key never committed and backed up** — `.gitignore`; `git log --all --diff-filter=A --name-only | grep -e jks -e key.properties` prints nothing; backup place in NOTES.md
+- [ ] 5. **Production config baked in** — `--dart-define-from-file=env/prod.json`; About shows `prod`
+- [ ] 6. **No debug-only UI or logs in release** — developer host switch and token tile behind `kDebugMode`; API logs behind `kDebugMode`
+- [ ] 7. **INTERNET permission** in the main `AndroidManifest.xml`
+- [ ] 8. **App name** "Users" — `android:label`, `CFBundleDisplayName`
+- [ ] 9. **Icon**, adaptive on Android — `flutter_launcher_icons`
+- [ ] 10. **Splash**, Android 12 included — `flutter_native_splash`
+- [ ] 11. **Shrunk and obfuscated** — `isMinifyEnabled = true`, `--obfuscate --split-debug-info`
+- [ ] 12. **Symbols archived** with the APK — `releases/1.0.1+2/symbols/`
+- [ ] 13. **Tested as a user would get it:** installed from the file on a real phone, mobile data, airplane mode, denied camera, rotation — `screenshot_about_release.png`
+- [ ] 14. **Quality gates green and published** — analyze 0, format clean, tests pass, layer grep empty (below); GitHub Release v1.0.1 — `screenshot_release_page.png`
