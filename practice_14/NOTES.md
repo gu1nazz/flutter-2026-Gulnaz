@@ -43,7 +43,7 @@ upload: the store would see build 1 again. I put back `flutter.versionCode`.
   existed.
 - The key was created outside the project:
   `keytool -genkey -v -keystore ~/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload`
-- **Backup:** `<where, e.g. "Google Drive / personal folder + USB stick">`. The password is not written here.
+- **Backup:** `<- **Backup:** Google Drive (personal) + USB stick. The password is not written here.>`. The password is not written here.
 - `build.gradle.kts` loads `android/key.properties` into `keystoreProperties`,
   `signingConfigs { create("release") }`, and
   `buildTypes.release { signingConfig = signingConfigs.getByName("release"); isMinifyEnabled = true }`.
@@ -52,7 +52,12 @@ upload: the store would see build 1 again. I put back `flutter.versionCode`.
 `keytool -printcert -jarfile build/app/outputs/flutter-apk/app-release.apk`:
 
 ```
-<paste here: the lines "Owner: CN=…, OU=…, O=…" and the SHA-256 — NOT "Android Debug">
+$ keytool -printcert -jarfile build/app/outputs/flutter-apk/app-release.apk
+Not a signed jar file        ← minSdk ≥ 24: only v2/v3 signature, no v1 JAR signature
+
+$ apksigner verify --print-certs build/app/outputs/flutter-apk/app-release.apk
+Signer #1 certificate DN: CN=Gulnaz Kassym, OU=Student, O=KBTU, L=Almaty, ST=KZ, C=KZ
+Signer #1 certificate SHA-256 digest: 335694aa59770b43502414916e65be418884034ca7e60fb40ca280d6d9e809e8
 ```
 
 `git status` shows neither `android/key.properties` nor the `.jks`.
