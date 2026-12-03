@@ -22,7 +22,7 @@ class DevHostTile extends StatelessWidget {
         children: [
           SimpleDialogOption(
             onPressed: () => Navigator.pop(context, ''),
-            child: Text('Default: ${Env.host}'),
+            child: const Text('Default: ${Env.host}'),
           ),
           for (final h in hosts)
             SimpleDialogOption(
