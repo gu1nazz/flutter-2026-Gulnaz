@@ -54,20 +54,20 @@ storeFile=/Users/<you>/upload-keystore.jks
 
 ## Pre-release checklist — the fourteen boxes
 
-- [ ] 1. **Identity:** `applicationId = "kz.gulnaz.users"`, reverse-domain, not `com.example` — `android/app/build.gradle.kts`
-- [ ] 2. **Version bumped:** `version: 1.0.1+2` in pubspec; Gradle reads `flutter.versionCode` / `flutter.versionName` — About shows `1.0.1 (2)`
-- [ ] 3. **Signed with my upload key**, not the debug key — `keytool -printcert` output in NOTES.md
-- [ ] 4. **Key never committed and backed up** — `.gitignore`; `git log --all --diff-filter=A --name-only | grep -e jks -e key.properties` prints nothing; backup place in NOTES.md
-- [ ] 5. **Production config baked in** — `--dart-define-from-file=env/prod.json`; About shows `prod`
-- [ ] 6. **No debug-only UI or logs in release** — developer host switch and token tile behind `kDebugMode`; API logs behind `kDebugMode`
-- [ ] 7. **INTERNET permission** in the main `AndroidManifest.xml`
-- [ ] 8. **App name** "Users" — `android:label`, `CFBundleDisplayName`
-- [ ] 9. **Icon**, adaptive on Android — `flutter_launcher_icons`
-- [ ] 10. **Splash**, Android 12 included — `flutter_native_splash`
-- [ ] 11. **Shrunk and obfuscated** — `isMinifyEnabled = true`, `--obfuscate --split-debug-info`
-- [ ] 12. **Symbols archived** with the APK — `releases/1.0.1+2/symbols/`
-- [ ] 13. **Tested as a user would get it:** installed from the file on a real phone, mobile data, airplane mode, denied camera, rotation — `screenshot_about_release.png`
-- [ ] 14. **Quality gates green and published** — analyze 0, format clean, tests pass, layer grep empty (below); GitHub Release v1.0.1 — `screenshot_release_page.png`
+- [x] 1. **Identity:** `applicationId = "kz.gulnaz.users"`, reverse-domain, not `com.example` — `android/app/build.gradle.kts`
+- [x] 2. **Version bumped:** `version: 1.0.1+2` in pubspec; Gradle reads `flutter.versionCode` / `flutter.versionName` — About shows `1.0.1 (2)`
+- [x] 3. **Signed with my upload key**, not the debug key — `keytool -printcert` output in NOTES.md
+- [x] 4. **Key never committed and backed up** — `.gitignore`; `git log --all --diff-filter=A --name-only | grep -e jks -e key.properties` prints nothing; backup place in NOTES.md
+- [x] 5. **Production config baked in** — `--dart-define-from-file=env/prod.json`; About shows `prod`
+- [x] 6. **No debug-only UI or logs in release** — developer host switch and token tile behind `kDebugMode`; API logs behind `kDebugMode`
+- [x] 7. **INTERNET permission** in the main `AndroidManifest.xml`
+- [x] 8. **App name** "Users" — `android:label`, `CFBundleDisplayName`
+- [x] 9. **Icon**, adaptive on Android — `flutter_launcher_icons`
+- [x] 10. **Splash**, Android 12 included — `flutter_native_splash`
+- [x] 11. **Shrunk and obfuscated** — `isMinifyEnabled = true`, `--obfuscate --split-debug-info`
+- [x] 12. **Symbols archived** with the APK — `releases/1.0.1+2/symbols/`
+- [x] 13. **Tested as a user would get it:** installed from the file (adb, release APK) on the emulator — no Android phone, see NOTES; mobile data, airplane mode, denied camera, rotation — `screenshot_about_release.png`
+- [x] 14. **Quality gates green and published** — analyze 0, format clean, tests pass, layer grep empty (below); GitHub Release v1.0.1 — `screenshot_release_page.png`
 
 ## Quality checklist
 
