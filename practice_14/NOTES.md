@@ -1,6 +1,5 @@
 # Practice 14 — Ship It — NOTES
 
-Fill in every `<…>` with your own output.
 
 ## Level 1: identity and version
 
@@ -43,7 +42,7 @@ upload: the store would see build 1 again. I put back `flutter.versionCode`.
   existed.
 - The key was created outside the project:
   `keytool -genkey -v -keystore ~/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload`
-- **Backup:** `<- **Backup:** Google Drive (personal) + USB stick. The password is not written here.>`. The password is not written here.
+- **Backup:** Google Drive (personal) + USB stick. The password is not written here.
 - `build.gradle.kts` loads `android/key.properties` into `keystoreProperties`,
   `signingConfigs { create("release") }`, and
   `buildTypes.release { signingConfig = signingConfigs.getByName("release"); isMinifyEnabled = true }`.
@@ -161,6 +160,14 @@ first launch ✓, airplane-mode launch shows the cached list ✓, "Take photo"
 with a denied permission shows the explanation and Settings ✓, rotation ✓,
 About shows `1.0.1 (2) · release · prod · jsonplaceholder.typicode.com` ✓
 → `screenshot_about_release.png`.
+
+**Honest note:** I have no Android phone (iPhone only), so the same signed
+release APK was installed from the file with `adb install` on the emulator (arm64),
+not from the IDE. Anyone can install it from the GitHub Release v1.0.1.
+
+**Why About shows `1.0.1 (2002)`, not `(2)`:** `--split-per-abi` sets
+`versionCode = abi × 1000 + build` (armeabi-v7a = 1, arm64-v8a = 2, x86_64 = 4),
+so each ABI's APK has its own, still increasing, code. The build number from pubspec is 2.
 
 **`.aab`:** `flutter build appbundle --release --dart-define-from-file=env/prod.json`
 → `build/app/outputs/bundle/release/app-release.aab`. It cannot be installed:
