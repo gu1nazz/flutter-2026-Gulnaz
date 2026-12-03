@@ -28,8 +28,9 @@ Future<void> main() async {
   final city = await prefs.getString(SettingsModel.cityKey);
   final avatar = await prefs.getString(SettingsModel.avatarKey);
   // The developer host switch exists only in debug builds.
-  final devHost =
-      kDebugMode ? await prefs.getString(SettingsModel.devHostKey) : null;
+  final devHost = kDebugMode
+      ? await prefs.getString(SettingsModel.devHostKey)
+      : null;
 
   const store = SecureStore();
 
@@ -63,12 +64,8 @@ Future<void> main() async {
             devHost: devHost,
           ),
         ),
-        ChangeNotifierProvider(
-          create: (_) => AuthModel(store, token: token),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => UsersModel(repo)..load(),
-        ),
+        ChangeNotifierProvider(create: (_) => AuthModel(store, token: token)),
+        ChangeNotifierProvider(create: (_) => UsersModel(repo)..load()),
       ],
       child: const App(),
     ),

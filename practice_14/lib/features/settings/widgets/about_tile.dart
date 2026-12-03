@@ -12,9 +12,8 @@ class AboutTile extends StatelessWidget {
       title: const Text('About'),
       subtitle: const Text('Version, build, environment'),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(builder: (_) => const AboutScreen()),
-      ),
+      onTap: () => Navigator.of(context)
+          .push(MaterialPageRoute<void>(builder: (_) => const AboutScreen())),
     );
   }
 }

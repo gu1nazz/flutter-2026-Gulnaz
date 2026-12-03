@@ -138,8 +138,8 @@ the Offline view instantly and forever. With the line back and a rebuild, it wor
 
 | Build | Size |
 |---|---|
-| `app-debug.apk` (`flutter build apk --debug`) | `<… MB>` |
-| `app-arm64-v8a-release.apk` | `<… MB>` |
+| `app-debug.apk` (`flutter build apk --debug`) | 107 MB |
+| `app-arm64-v8a-release.apk` | 18.1 MB (17 MiB) |
 
 Debug has the JIT, every ABI and unshrunk code. The release is AOT for one
 ABI, shrunk and obfuscated.

@@ -68,3 +68,20 @@ storeFile=/Users/<you>/upload-keystore.jks
 - [ ] 12. **Symbols archived** with the APK — `releases/1.0.1+2/symbols/`
 - [ ] 13. **Tested as a user would get it:** installed from the file on a real phone, mobile data, airplane mode, denied camera, rotation — `screenshot_about_release.png`
 - [ ] 14. **Quality gates green and published** — analyze 0, format clean, tests pass, layer grep empty (below); GitHub Release v1.0.1 — `screenshot_release_page.png`
+
+## Quality checklist
+
+```
+$ flutter analyze
+Analyzing practice_14...                                        
+No issues found! (ran in 2.1s)
+
+$ dart format .
+Formatted 47 files (3 changed) in 0.34 seconds.
+
+$ flutter test
+00:02 +11: All tests passed!
+
+$ sh tool/check_layers.sh
+(no output)
+```

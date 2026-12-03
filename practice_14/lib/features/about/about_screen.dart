@@ -14,8 +14,8 @@ class AboutScreen extends StatefulWidget {
   static String get mode => kReleaseMode
       ? 'release'
       : kProfileMode
-          ? 'profile'
-          : 'debug';
+      ? 'profile'
+      : 'debug';
 
   @override
   State<AboutScreen> createState() => _AboutScreenState();
@@ -53,7 +53,11 @@ class _AboutScreenState extends State<AboutScreen> {
               _row(Icons.layers, 'Environment', Env.name),
               _row(Icons.dns, 'API host', Env.host),
               if (kDebugMode && devHost != null)
-                _row(Icons.developer_mode, 'Developer host (override)', devHost),
+                _row(
+                  Icons.developer_mode,
+                  'Developer host (override)',
+                  devHost,
+                ),
               ListTile(
                 leading: const Icon(Icons.description),
                 title: const Text('Licences'),
@@ -71,9 +75,6 @@ class _AboutScreenState extends State<AboutScreen> {
     );
   }
 
-  Widget _row(IconData icon, String title, String value) => ListTile(
-        leading: Icon(icon),
-        title: Text(title),
-        subtitle: Text(value),
-      );
+  Widget _row(IconData icon, String title, String value) =>
+      ListTile(leading: Icon(icon), title: Text(title), subtitle: Text(value));
 }
