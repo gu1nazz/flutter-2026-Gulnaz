@@ -1,17 +1,56 @@
-# reading_tracker
+# Reading Tracker: a Flutter REST client
 
-Find books in Open Library and keep your own reading shelf.
+Find books in Open Library and keep your own shelf of them: what you want to read, what you are reading (with progress), and what you finished, rated and reviewed.
 
-## Getting Started
+| ![list](docs/list.png) | ![offline](docs/offline.png) |
+|---|---|
 
-This project is a starting point for a Flutter application.
+## Run it
 
-A few resources to get you started if this is your first Flutter project:
+```
+flutter pub get
+flutter run --dart-define=USE_FAKES=true                 # no network needed
+flutter run --dart-define-from-file=env/local.json       # Open Library + my MockAPI shelf
+flutter build apk --release --split-per-abi --obfuscate \
+  --split-debug-info=build/symbols --dart-define-from-file=env/prod.json
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Release APK (arm64): see **Releases** → `lab2-v1.0.1`, which installs on any Android phone.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Login is fake: any email and a password of 8+ characters.
+
+## Architecture (five lines)
+
+- `features/<name>/`: screen, ChangeNotifier, repository and widgets per feature (catalogue, shelf, auth, settings, profile, about, home)
+- `core/api/`: ApiClient with Uri.https, a 10 s timeout, the Bearer token from secure storage, and a sealed ApiException (6 subclasses)
+- repositories behind `abstract interface class`; an Http… and a Fake… for each; only `main.dart` names Http…
+- storage: shared_preferences (dark mode, default filter, photo path), secure storage (token), file cache in Documents (last search)
+- `flutter test`: 38 tests covering models, MockClient error mapping, models with fakes, validators, and 2 widget tests
+
+## APIs
+
+| Resource | Where | Base URL |
+|---|---|---|
+| Catalogue (read-only) | Open Library | `https://openlibrary.org/search.json`, `/works/{id}.json` |
+| Collection (CRUD) | MockAPI.io | `https://6b183f33130972d84bdd303a.mockapi.io/api/v1/shelf` |
+
+Postman screenshots of both are in `docs/postman/`.
+
+## Team
+
+| Area | Owner | Reviewer |
+|---|---|---|
+| everything | Gulnaz Kassym | (solo, see TEAM.md) |
+
+## Decisions
+
+1. Open Library for the catalogue because its JSON has nested objects (links, authors) and a field with two shapes (`description`). *(Gulnaz)*
+2. MockAPI for the shelf instead of Mockoon, because it is https and works from a real phone with no setup. *(Gulnaz)*
+3. Two ApiClients over one http.Client, so the public catalogue never receives the token. *(Gulnaz)*
+4. Search goes through the API's own `q=` with a 400 ms debounce in the model, never by filtering a downloaded list. *(Gulnaz)*
+5. Every search answer carries a number, and an older answer is ignored, so a slow search never overwrites a newer one. *(Gulnaz)*
+6. The shelf list changes only after the server answers (create returns the saved entry; delete removes after 200). *(Gulnaz)*
+7. Filter and sort are a getter that builds a new list; the server's list is never mutated in place. *(Gulnaz)*
+8. An unknown `status` from the server becomes "Want to read", so one odd row does not break the whole list. *(Gulnaz)*
+9. Form rules are plain static functions (`ShelfValidators`), so a unit test calls them without a widget. *(Gulnaz)*
+10. The fakes can fail with any ApiException (`failure:`), so the 503 widget test needs no network. *(Gulnaz)*
