@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/routes.dart';
 import '../book_summary.dart';
 import 'book_cover.dart';
+import 'on_shelf_mark.dart';
 
 /// One cell of the catalogue grid (tablets, landscape, ≥ 600 px).
 class BookCard extends StatelessWidget {
@@ -22,7 +23,16 @@ class BookCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Center(child: BookCover(url: book.coverUrl(), width: 96)),
+              Stack(
+                children: [
+                  Center(child: BookCover(url: book.coverUrl(), width: 96)),
+                  Positioned(
+                    top: 0,
+                    right: 0,
+                    child: OnShelfMark(bookKey: book.key, showChevron: false),
+                  ),
+                ],
+              ),
               const SizedBox(height: 8),
               Text(
                 book.title,

@@ -2,6 +2,11 @@
 
 All notable changes. Format: [Keep a Changelog](https://keepachangelog.com).
 
+## [Final 1.1.0] (4)
+
+### Changed
+- The "On your shelf" mark is shown on the tablet grid too (book cards, 600 px and wider), not only in the phone list.
+
 ## [Final 1.0.0] (3)
 
 ### Added

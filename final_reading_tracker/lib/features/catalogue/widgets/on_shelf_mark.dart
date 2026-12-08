@@ -7,9 +7,17 @@ import '../../shelf/shelf_model.dart';
 /// already on my shelf gets a mark. ShelfModel.hasBook does the join;
 /// select rebuilds this mark only when the answer for THIS book changes.
 class OnShelfMark extends StatelessWidget {
-  const OnShelfMark({required this.bookKey, super.key});
+  const OnShelfMark({
+    required this.bookKey,
+    this.showChevron = true,
+    super.key,
+  });
 
   final String bookKey;
+
+  /// A list row shows a chevron when the book is not on the shelf;
+  /// a grid card shows nothing.
+  final bool showChevron;
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +25,11 @@ class OnShelfMark extends StatelessWidget {
     final onShelf = context.select<ShelfModel?, bool>(
       (m) => m?.hasBook(bookKey) ?? false,
     );
-    if (!onShelf) return const Icon(Icons.chevron_right);
+    if (!onShelf) {
+      return showChevron
+          ? const Icon(Icons.chevron_right)
+          : const SizedBox.shrink();
+    }
     return const Tooltip(
       message: 'On your shelf',
       child: Icon(Icons.bookmark_added, semanticLabel: 'On your shelf'),

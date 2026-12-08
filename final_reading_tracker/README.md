@@ -17,7 +17,7 @@ flutter build apk --release --split-per-abi --obfuscate \
   --split-debug-info=build/symbols --dart-define-from-file=env/prod.json
 ```
 
-Release APK (arm64): see **Releases** → `final-v1.0.0`, which installs on any Android phone.
+Release APK (arm64): see **Releases** → `final-v1.1.0`, which installs on any Android phone.
 
 Login is fake: any email and a password of 8+ characters.
 
@@ -61,7 +61,7 @@ Postman screenshots of both are in `docs/postman/`.
 
 **Identity and version**
 - [x] applicationId `kz.gulnaz.reading_tracker`, reverse-domain: `android/app/build.gradle.kts`
-- [x] version bumped 1.0.0+1 → 1.0.1+2: `pubspec.yaml`, `CHANGELOG.md`, Releases `lab2-v1.0.0` and `final-v1.0.0`
+- [x] version bumped 1.0.0+1 → 1.0.1+2: `pubspec.yaml`, `CHANGELOG.md`, Releases `lab2-v1.0.0` and `final-v1.1.0`
 - [x] app name "Reading Tracker" and my own adaptive icon: `AndroidManifest.xml`, `flutter_launcher_icons` in `pubspec.yaml`
 - [x] splash for Android 12+: `flutter_native_splash` with `android_12` in `pubspec.yaml`
 
