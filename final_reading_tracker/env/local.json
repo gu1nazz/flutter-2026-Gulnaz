@@ -1,0 +1,6 @@
+{
+  "ENV": "local",
+  "CATALOGUE_HOST": "openlibrary.org",
+  "SHELF_HOST": "6b183f33130972d84bdd303a.mockapi.io",
+  "SHELF_PATH": "/api/v1/shelf"
+}
