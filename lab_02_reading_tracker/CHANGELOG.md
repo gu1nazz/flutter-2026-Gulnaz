@@ -5,7 +5,7 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com).
 ## [1.0.1] (2)
 
 ### Changed
-- <what changed between the two releases, e.g. "the shelf shows reading progress as a bar">
+- The shelf shows pages read under the progress bar ("150 / 600 pages").
 
 ## [1.0.0] (1)
 

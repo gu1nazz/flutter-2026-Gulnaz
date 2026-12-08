@@ -66,6 +66,7 @@ class ShelfTile extends StatelessWidget {
             if (progress != null) ...[
               const SizedBox(height: 4),
               LinearProgressIndicator(value: progress),
+              Text('${entry.pagesRead} / ${entry.totalPages} pages'),
             ],
           ],
         ),
