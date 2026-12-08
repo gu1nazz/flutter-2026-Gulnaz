@@ -80,3 +80,20 @@ Postman screenshots of both are in `docs/postman/`.
 - [x] About shows the right version and host: `docs/screenshot_about_release.png` (1.0.1 (2002) · release · prod)
 
 Planted crash, annotated: `docs/trace.md`. Packages with verdicts: `docs/packages.md`.
+
+## Quality checklist
+
+```
+$ flutter analyze
+Analyzing final_reading_tracker...                              
+No issues found! (ran in 2.4s)
+
+$ dart format .
+Formatted 70 files (0 changed) in 0.26 seconds.
+
+$ flutter test
+00:05 +46: All tests passed!
+
+$ sh tool/check_layers.sh
+(no output)
+```
