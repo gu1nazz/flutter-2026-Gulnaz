@@ -13,12 +13,12 @@ class ShelfScreen extends StatelessWidget {
 
   Future<void> _add(BuildContext context) async {
     final messenger = ScaffoldMessenger.of(context);
-    final saved = await Navigator.pushNamed<ShelfEntry>(
+    final saved = await Navigator.pushNamed(
       context,
       Routes.form,
       arguments: const ShelfEntry.draft(),
     );
-    if (saved == null) return; // the user went back without saving
+    if (saved is! ShelfEntry) return; // back without saving // the user went back without saving
     messenger.showSnackBar(SnackBar(content: Text('Added "${saved.title}"')));
   }
 

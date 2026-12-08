@@ -41,7 +41,7 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
   Future<void> _addToShelf() async {
     final messenger = ScaffoldMessenger.of(context);
     final b = widget.book;
-    final saved = await Navigator.pushNamed<ShelfEntry>(
+    final saved = await Navigator.pushNamed(
       context,
       Routes.form,
       arguments: ShelfEntry.draft(
@@ -51,7 +51,7 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
         coverId: b.coverId,
       ),
     );
-    if (saved == null) return;
+    if (saved is! ShelfEntry) return; // back without saving
     messenger.showSnackBar(
       SnackBar(content: Text('"${saved.title}" is on your shelf')),
     );
