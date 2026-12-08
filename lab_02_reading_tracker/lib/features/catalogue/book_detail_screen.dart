@@ -67,14 +67,18 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
           // A retry keeps the old error in the snapshot: waiting comes first.
           AsyncSnapshot(connectionState: != ConnectionState.done) =>
             const LoadingView(),
-          AsyncSnapshot(hasData: true, :final data?) =>
-            WorkView(work: data, book: widget.book),
-          AsyncSnapshot(error: final ApiException e) =>
-            ApiErrorView(error: e, onRetry: _retry),
+          AsyncSnapshot(hasData: true, :final data?) => WorkView(
+            work: data,
+            book: widget.book,
+          ),
+          AsyncSnapshot(error: final ApiException e) => ApiErrorView(
+            error: e,
+            onRetry: _retry,
+          ),
           AsyncSnapshot(hasError: true) => ApiErrorView(
-              error: const BadResponseException('unexpected error'),
-              onRetry: _retry,
-            ),
+            error: const BadResponseException('unexpected error'),
+            onRetry: _retry,
+          ),
           _ => const LoadingView(),
         },
       ),

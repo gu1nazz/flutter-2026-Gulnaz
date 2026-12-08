@@ -15,35 +15,35 @@ class Work {
   });
 
   factory Work.fromJson(Map<String, dynamic> json) => Work(
-        key: json['key'] as String,
-        title: json['title'] as String,
-        description: _description(json['description']),
-        subjects: [
-          for (final s in (json['subjects'] as List<dynamic>?) ?? const [])
-            s as String,
-        ],
-        // Open Library uses -1 for "no cover".
-        covers: [
-          for (final c in (json['covers'] as List<dynamic>?) ?? const [])
-            (c as num).toInt(),
-        ].where((id) => id > 0).toList(),
-        links: [
-          for (final l in (json['links'] as List<dynamic>?) ?? const [])
-            WorkLink.fromJson(l as Map<String, dynamic>),
-        ],
-        authors: [
-          for (final a in (json['authors'] as List<dynamic>?) ?? const [])
-            AuthorRef.fromJson(a as Map<String, dynamic>),
-        ],
-      );
+    key: json['key'] as String,
+    title: json['title'] as String,
+    description: _description(json['description']),
+    subjects: [
+      for (final s in (json['subjects'] as List<dynamic>?) ?? const [])
+        s as String,
+    ],
+    // Open Library uses -1 for "no cover".
+    covers: [
+      for (final c in (json['covers'] as List<dynamic>?) ?? const [])
+        (c as num).toInt(),
+    ].where((id) => id > 0).toList(),
+    links: [
+      for (final l in (json['links'] as List<dynamic>?) ?? const [])
+        WorkLink.fromJson(l as Map<String, dynamic>),
+    ],
+    authors: [
+      for (final a in (json['authors'] as List<dynamic>?) ?? const [])
+        AuthorRef.fromJson(a as Map<String, dynamic>),
+    ],
+  );
 
   /// The API sends either a plain String or `{"type": "/type/text",
   /// "value": "…"}` for the same field.
   static String? _description(Object? raw) => switch (raw) {
-        final String s => s,
-        {'value': final String v} => v,
-        _ => null,
-      };
+    final String s => s,
+    {'value': final String v} => v,
+    _ => null,
+  };
 
   final String key;
   final String title;
@@ -61,12 +61,12 @@ class Work {
       : Uri.https('covers.openlibrary.org', '/b/id/${covers.first}-L.jpg');
 
   Map<String, dynamic> toJson() => {
-        'key': key,
-        'title': title,
-        'description': description,
-        'subjects': subjects,
-        'covers': covers,
-        'links': [for (final l in links) l.toJson()],
-        'authors': [for (final a in authors) a.toJson()],
-      };
+    'key': key,
+    'title': title,
+    'description': description,
+    'subjects': subjects,
+    'covers': covers,
+    'links': [for (final l in links) l.toJson()],
+    'authors': [for (final a in authors) a.toJson()],
+  };
 }

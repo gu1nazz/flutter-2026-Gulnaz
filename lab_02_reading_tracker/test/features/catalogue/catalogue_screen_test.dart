@@ -6,8 +6,9 @@ import 'package:reading_tracker/features/catalogue/catalogue_screen.dart';
 import 'package:reading_tracker/features/catalogue/fake_catalogue_repository.dart';
 
 void main() {
-  testWidgets('no connection and no cache → the offline view with Retry',
-      (tester) async {
+  testWidgets('no connection and no cache → the offline view with Retry', (
+    tester,
+  ) async {
     final model = CatalogueModel(FakeCatalogueRepository(fail: true));
     await model.load();
 

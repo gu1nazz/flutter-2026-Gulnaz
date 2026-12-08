@@ -4,7 +4,10 @@ import 'package:reading_tracker/features/shelf/shelf_validators.dart';
 void main() {
   group('ShelfValidators.pagesRead depends on total pages', () {
     test('more pages read than the total → an error under pages read', () {
-      expect(ShelfValidators.pagesRead('700', '600'), 'More than the total (600)');
+      expect(
+        ShelfValidators.pagesRead('700', '600'),
+        'More than the total (600)',
+      );
     });
 
     test('total typed first, then a smaller pages read → valid', () {

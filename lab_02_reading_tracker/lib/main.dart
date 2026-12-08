@@ -45,7 +45,9 @@ Future<void> main() async {
   final CatalogueRepository catalogue;
   final ShelfRepository shelf;
   if (Env.useFakes) {
-    catalogue = FakeCatalogueRepository(delay: const Duration(milliseconds: 400));
+    catalogue = FakeCatalogueRepository(
+      delay: const Duration(milliseconds: 400),
+    );
     shelf = FakeShelfRepository(delay: const Duration(milliseconds: 400));
   } else {
     final client = Client();

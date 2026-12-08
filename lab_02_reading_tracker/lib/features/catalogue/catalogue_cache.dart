@@ -9,7 +9,7 @@ import 'book_summary.dart';
 /// The directory is injectable so tests can use a temp folder.
 class CatalogueCache {
   CatalogueCache([Future<Directory> Function()? directory])
-      : _directory = directory ?? getApplicationDocumentsDirectory;
+    : _directory = directory ?? getApplicationDocumentsDirectory;
 
   final Future<Directory> Function() _directory;
 
@@ -33,7 +33,8 @@ class CatalogueCache {
     final file = await _file();
     if (!await file.exists()) return null;
     try {
-      final data = jsonDecode(await file.readAsString()) as Map<String, dynamic>;
+      final data =
+          jsonDecode(await file.readAsString()) as Map<String, dynamic>;
       return [
         for (final item in data['items'] as List<dynamic>)
           BookSummary.fromJson(item as Map<String, dynamic>),

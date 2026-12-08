@@ -9,8 +9,9 @@ import 'package:reading_tracker/features/shelf/shelf_model.dart';
 import 'package:reading_tracker/features/shelf/shelf_screen.dart';
 
 void main() {
-  testWidgets('ServerException(503): status in the text, Retry reloads',
-      (tester) async {
+  testWidgets('ServerException(503): status in the text, Retry reloads', (
+    tester,
+  ) async {
     // No coverId: no network images inside a widget test.
     final repo = FakeShelfRepository(
       fail: true,

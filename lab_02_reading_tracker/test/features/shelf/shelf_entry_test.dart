@@ -4,19 +4,19 @@ import 'package:reading_tracker/features/shelf/shelf_entry.dart';
 
 // What MockAPI returns for one shelf entry.
 Map<String, dynamic> _json() => {
-      'id': '7',
-      'createdAt': '2026-12-08T10:00:00.000Z',
-      'bookKey': '/works/OL893415W',
-      'title': 'Dune',
-      'author': 'Frank Herbert',
-      'coverId': 11481354,
-      'status': 'reading',
-      'pagesRead': 150,
-      'totalPages': 600,
-      'rating': null,
-      'review': null,
-      'startedAt': '2026-11-20T00:00:00.000',
-    };
+  'id': '7',
+  'createdAt': '2026-12-08T10:00:00.000Z',
+  'bookKey': '/works/OL893415W',
+  'title': 'Dune',
+  'author': 'Frank Herbert',
+  'coverId': 11481354,
+  'status': 'reading',
+  'pagesRead': 150,
+  'totalPages': 600,
+  'rating': null,
+  'review': null,
+  'startedAt': '2026-11-20T00:00:00.000',
+};
 
 void main() {
   group('ShelfEntry', () {

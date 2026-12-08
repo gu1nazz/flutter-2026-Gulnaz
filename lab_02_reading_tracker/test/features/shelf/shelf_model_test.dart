@@ -26,16 +26,19 @@ void main() {
       expect(m.loading, isFalse);
     });
 
-    test('filter + sort: a new list, the server order is not mutated', () async {
-      final m = ShelfModel(FakeShelfRepository());
-      await m.load();
-      final serverOrder = [for (final e in m.items) e.id];
+    test(
+      'filter + sort: a new list, the server order is not mutated',
+      () async {
+        final m = ShelfModel(FakeShelfRepository());
+        await m.load();
+        final serverOrder = [for (final e in m.items) e.id];
 
-      m.setFilter(ReadingStatus.finished);
+        m.setFilter(ReadingStatus.finished);
 
-      expect(m.visible.single.title, 'Nineteen Eighty-Four');
-      expect([for (final e in m.items) e.id], serverOrder);
-    });
+        expect(m.visible.single.title, 'Nineteen Eighty-Four');
+        expect([for (final e in m.items) e.id], serverOrder);
+      },
+    );
 
     test('save a draft → the server id is in the list', () async {
       final m = ShelfModel(FakeShelfRepository());

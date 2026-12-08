@@ -89,7 +89,10 @@ class ShelfModel extends ChangeNotifier {
     notifyListeners();
     try {
       await _repo.delete(id);
-      _items = [for (final e in _items) if (e.id != id) e];
+      _items = [
+        for (final e in _items)
+          if (e.id != id) e,
+      ];
     } finally {
       saving = false;
       notifyListeners();

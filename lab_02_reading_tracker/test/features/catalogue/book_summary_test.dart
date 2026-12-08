@@ -3,13 +3,13 @@ import 'package:reading_tracker/features/catalogue/book_summary.dart';
 
 // One doc from https://openlibrary.org/search.json?q=dune (fields trimmed).
 Map<String, dynamic> _doc() => {
-      'key': '/works/OL893415W',
-      'title': 'Dune',
-      'author_name': ['Frank Herbert'],
-      'first_publish_year': 1965,
-      'cover_i': 11481354,
-      'edition_count': 120,
-    };
+  'key': '/works/OL893415W',
+  'title': 'Dune',
+  'author_name': ['Frank Herbert'],
+  'first_publish_year': 1965,
+  'cover_i': 11481354,
+  'edition_count': 120,
+};
 
 void main() {
   group('BookSummary.fromJson', () {
@@ -19,8 +19,10 @@ void main() {
       expect(b.title, 'Dune');
       expect(b.authorLine, 'Frank Herbert');
       expect(b.firstPublishYear, 1965);
-      expect(b.coverUrl().toString(),
-          'https://covers.openlibrary.org/b/id/11481354-M.jpg');
+      expect(
+        b.coverUrl().toString(),
+        'https://covers.openlibrary.org/b/id/11481354-M.jpg',
+      );
     });
 
     test('missing optional fields are null, not a crash', () {

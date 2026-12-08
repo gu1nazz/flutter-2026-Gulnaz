@@ -26,7 +26,11 @@ void main() {
   final okBody = jsonEncode({
     'numFound': 1,
     'docs': [
-      {'key': '/works/OL893415W', 'title': 'Dune', 'author_name': ['F. H.']},
+      {
+        'key': '/works/OL893415W',
+        'title': 'Dune',
+        'author_name': ['F. H.'],
+      },
     ],
   });
 
@@ -49,7 +53,10 @@ void main() {
     test('404 on a work → NotFoundException', () async {
       final r = repo((_) async => http.Response('{}', 404));
 
-      await expectLater(r.getWork('/works/X'), throwsA(isA<NotFoundException>()));
+      await expectLater(
+        r.getWork('/works/X'),
+        throwsA(isA<NotFoundException>()),
+      );
     });
 
     test('500 → ServerException with the status', () async {
@@ -64,33 +71,42 @@ void main() {
     test('no network and no cache → NoConnectionException', () async {
       final r = repo((_) async => throw const SocketException('down'));
 
-      await expectLater(r.search('dune'), throwsA(isA<NoConnectionException>()));
+      await expectLater(
+        r.search('dune'),
+        throwsA(isA<NoConnectionException>()),
+      );
     });
 
-    test('no network after a good search → the cached list, fromCache', () async {
-      var online = true;
-      final r = repo((_) async {
-        if (!online) throw const SocketException('down');
-        return http.Response(okBody, 200);
-      });
-      await r.search('dune');
-      online = false;
+    test(
+      'no network after a good search → the cached list, fromCache',
+      () async {
+        var online = true;
+        final r = repo((_) async {
+          if (!online) throw const SocketException('down');
+          return http.Response(okBody, 200);
+        });
+        await r.search('dune');
+        online = false;
 
-      final result = await r.search('dune');
+        final result = await r.search('dune');
 
-      expect(result.fromCache, isTrue);
-      expect(result.items.single.title, 'Dune');
-    });
+        expect(result.fromCache, isTrue);
+        expect(result.items.single.title, 'Dune');
+      },
+    );
 
-    test('a wrong type in the JSON → BadResponseException, not a crash', () async {
-      final bad = jsonEncode({
-        'docs': [
-          {'key': '/works/X', 'title': 42},
-        ],
-      });
-      final r = repo((_) async => http.Response(bad, 200));
+    test(
+      'a wrong type in the JSON → BadResponseException, not a crash',
+      () async {
+        final bad = jsonEncode({
+          'docs': [
+            {'key': '/works/X', 'title': 42},
+          ],
+        });
+        final r = repo((_) async => http.Response(bad, 200));
 
-      await expectLater(r.search('x'), throwsA(isA<BadResponseException>()));
-    });
+        await expectLater(r.search('x'), throwsA(isA<BadResponseException>()));
+      },
+    );
   });
 }

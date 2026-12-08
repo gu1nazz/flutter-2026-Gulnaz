@@ -1,6 +1,6 @@
 # TEAM: Reading Tracker (Lab 2)
 
-**Mode:** solo (approved by the instructor: <date / how>).
+**Mode:** solo (approved by the instructor:  Telegram).
 
 ## Owners
 
@@ -25,7 +25,7 @@ Solo: commits go straight to `main`, one change per commit with a message that n
 
 ```
 $ git shortlog -sn -- lab_02_reading_tracker
-<paste on the day of the defence>
+    14	Kassym Gulnaz
 ```
 
 ## Decisions

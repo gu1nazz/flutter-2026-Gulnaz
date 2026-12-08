@@ -111,8 +111,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     final path = context.watch<SettingsModel>().avatarPath;
     final file = path == null ? null : File(path);
-    final photo =
-        (file != null && file.existsSync()) ? FileImage(file) : null;
+    final photo = (file != null && file.existsSync()) ? FileImage(file) : null;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),

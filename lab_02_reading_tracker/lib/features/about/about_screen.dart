@@ -12,8 +12,8 @@ class AboutScreen extends StatefulWidget {
   static String get mode => kReleaseMode
       ? 'release'
       : kProfileMode
-          ? 'profile'
-          : 'debug';
+      ? 'profile'
+      : 'debug';
 
   @override
   State<AboutScreen> createState() => _AboutScreenState();
@@ -68,9 +68,6 @@ class _AboutScreenState extends State<AboutScreen> {
     );
   }
 
-  Widget _row(IconData icon, String title, String value) => ListTile(
-        leading: Icon(icon),
-        title: Text(title),
-        subtitle: Text(value),
-      );
+  Widget _row(IconData icon, String title, String value) =>
+      ListTile(leading: Icon(icon), title: Text(title), subtitle: Text(value));
 }

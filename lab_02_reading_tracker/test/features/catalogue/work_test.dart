@@ -2,31 +2,33 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:reading_tracker/features/catalogue/work.dart';
 
 Map<String, dynamic> _work(Object? description) => {
-      'key': '/works/OL893415W',
-      'title': 'Dune',
-      'description': description,
-      'covers': [11481354, -1],
-      'subjects': ['Science fiction', 'Deserts'],
-      'links': [
-        {
-          'title': 'Wikipedia',
-          'url': 'https://en.wikipedia.org/wiki/Dune_(novel)',
-          'type': {'key': '/type/link'},
-        },
-      ],
-      'authors': [
-        {
-          'author': {'key': '/authors/OL79034A'},
-          'type': {'key': '/type/author_role'},
-        },
-      ],
-    };
+  'key': '/works/OL893415W',
+  'title': 'Dune',
+  'description': description,
+  'covers': [11481354, -1],
+  'subjects': ['Science fiction', 'Deserts'],
+  'links': [
+    {
+      'title': 'Wikipedia',
+      'url': 'https://en.wikipedia.org/wiki/Dune_(novel)',
+      'type': {'key': '/type/link'},
+    },
+  ],
+  'authors': [
+    {
+      'author': {'key': '/authors/OL79034A'},
+      'type': {'key': '/type/author_role'},
+    },
+  ],
+};
 
 void main() {
   group('Work.fromJson', () {
     test('description as a plain String', () {
-      expect(Work.fromJson(_work('A desert planet.')).description,
-          'A desert planet.');
+      expect(
+        Work.fromJson(_work('A desert planet.')).description,
+        'A desert planet.',
+      );
     });
 
     test('description as {type, value} — the same field, another shape', () {

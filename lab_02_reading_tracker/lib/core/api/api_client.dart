@@ -36,34 +36,37 @@ class ApiClient {
 
   /// A create: the server must answer 201.
   Future<dynamic> post(Uri uri, Object body) => _request(
-        'POST',
-        uri,
-        (h) => _client.post(uri, headers: _json(h), body: jsonEncode(body)),
-        {201},
-      );
+    'POST',
+    uri,
+    (h) => _client.post(uri, headers: _json(h), body: jsonEncode(body)),
+    {201},
+  );
 
   Future<dynamic> put(Uri uri, Object body) => _request(
-        'PUT',
-        uri,
-        (h) => _client.put(uri, headers: _json(h), body: jsonEncode(body)),
-        {200},
-      );
+    'PUT',
+    uri,
+    (h) => _client.put(uri, headers: _json(h), body: jsonEncode(body)),
+    {200},
+  );
 
-  Future<void> delete(Uri uri) =>
-      _request('DELETE', uri, (h) => _client.delete(uri, headers: h), {
-        200,
-        204,
-      });
+  Future<void> delete(Uri uri) => _request(
+    'DELETE',
+    uri,
+    (h) => _client.delete(uri, headers: h),
+    {200, 204},
+  );
 
-  Map<String, String> _json(Map<String, String> h) =>
-      {...h, 'Content-Type': 'application/json; charset=utf-8'};
+  Map<String, String> _json(Map<String, String> h) => {
+    ...h,
+    'Content-Type': 'application/json; charset=utf-8',
+  };
 
   /// The token is added here and only here: no repository and no screen
   /// ever sees it.
   Future<Map<String, String>> _headers() async => {
-        'Accept': 'application/json',
-        if (await store?.readToken() case final t?) 'Authorization': 'Bearer $t',
-      };
+    'Accept': 'application/json',
+    if (await store?.readToken() case final t?) 'Authorization': 'Bearer $t',
+  };
 
   Future<dynamic> _request(
     String method,

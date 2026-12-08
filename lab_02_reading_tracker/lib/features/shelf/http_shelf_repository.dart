@@ -15,10 +15,13 @@ class HttpShelfRepository implements ShelfRepository {
   @override
   Future<List<ShelfEntry>> getAll() async {
     final json = await _api.get(_api.uri(path));
-    return _parse('shelf', () => [
-          for (final e in json as List<dynamic>)
-            ShelfEntry.fromJson(e as Map<String, dynamic>),
-        ]);
+    return _parse(
+      'shelf',
+      () => [
+        for (final e in json as List<dynamic>)
+          ShelfEntry.fromJson(e as Map<String, dynamic>),
+      ],
+    );
   }
 
   @override

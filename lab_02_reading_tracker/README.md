@@ -54,3 +54,44 @@ Postman screenshots of both are in `docs/postman/`.
 8. An unknown `status` from the server becomes "Want to read", so one odd row does not break the whole list. *(Gulnaz)*
 9. Form rules are plain static functions (`ShelfValidators`), so a unit test calls them without a widget. *(Gulnaz)*
 10. The fakes can fail with any ApiException (`failure:`), so the 503 widget test needs no network. *(Gulnaz)*
+
+## Pre-release checklist (Lecture 14, fourteen boxes)
+
+**Identity and version**
+- [x] applicationId `kz.gulnaz.reading_tracker`, reverse-domain: `android/app/build.gradle.kts`
+- [x] version bumped 1.0.0+1 → 1.0.1+2: `pubspec.yaml`, `CHANGELOG.md`, Releases `lab2-v1.0.0` and `lab2-v1.0.1`
+- [x] app name "Reading Tracker" and my own adaptive icon: `AndroidManifest.xml`, `flutter_launcher_icons` in `pubspec.yaml`
+- [x] splash for Android 12+: `flutter_native_splash` with `android_12` in `pubspec.yaml`
+
+**Code and config**
+- [x] flutter analyze 0, dart format clean, flutter test green: see "Quality checklist" below
+- [x] no print() (`avoid_print` lint); ApiClient logs with `log()` only under `kDebugMode`
+- [x] no secrets in the repo: `key.properties`, `*.jks`, `releases/` gitignored
+- [x] only CAMERA and INTERNET; iOS camera and photo usage strings in `Info.plist`
+- [x] https only (`Uri.https`), 10 s timeout on every request: `lib/core/api/api_client.dart`
+
+**Build and test**
+- [x] release build with `--dart-define-from-file=env/prod.json`
+- [x] `--obfuscate --split-debug-info`; symbols archived in `releases/<version>/symbols` (kept locally, gitignored); signed with my upload key: `docs/signing.md`
+- [ ] installed from the APK on a real phone, on mobile data (to do before the defence; installed from the file on the emulator: `adb install` → Success)
+- [x] first launch, offline launch (`docs/offline.png`), a denied camera permission (dialog with Open settings), rotate (grid ≥ 600 px)
+- [x] About shows the right version and host: `docs/screenshot_about_release.png` (1.0.1 (2002) · release · prod)
+
+Planted crash, annotated: `docs/trace.md`. Packages with verdicts: `docs/packages.md`.
+
+## Quality checklist
+
+```
+$ flutter analyze
+Analyzing lab_02_reading_tracker...                             
+No issues found! (ran in 3.0s)
+
+$ dart format .
+Formatted 62 files (0 changed) in 0.67 seconds.
+
+$ flutter test
+00:02 +38: All tests passed!
+
+$ sh tool/check_layers.sh
+(no output)
+```

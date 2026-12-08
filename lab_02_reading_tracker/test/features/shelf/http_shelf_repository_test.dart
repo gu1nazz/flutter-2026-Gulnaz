@@ -28,33 +28,37 @@ const _draft = ShelfEntry.draft(
 
 void main() {
   group('HttpShelfRepository', () {
-    test('create: POST, JSON body, Bearer token, 201 → the saved entry',
-        () async {
-      late http.Request sent;
-      final repo = _repo(
-        (req) async {
+    test(
+      'create: POST, JSON body, Bearer token, 201 → the saved entry',
+      () async {
+        late http.Request sent;
+        final repo = _repo((req) async {
           sent = req;
           final body = jsonDecode(req.body) as Map<String, dynamic>;
           return http.Response(jsonEncode({...body, 'id': '42'}), 201);
-        },
-        token: 'tok_1',
-      );
+        }, token: 'tok_1');
 
-      final saved = await repo.create(_draft);
+        final saved = await repo.create(_draft);
 
-      expect(sent.method, 'POST');
-      expect(sent.url.path, '/api/v1/shelf');
-      expect(sent.headers['Content-Type'], startsWith('application/json'));
-      expect(sent.headers['Authorization'], 'Bearer tok_1');
-      expect(saved.id, '42');
-    });
+        expect(sent.method, 'POST');
+        expect(sent.url.path, '/api/v1/shelf');
+        expect(sent.headers['Content-Type'], startsWith('application/json'));
+        expect(sent.headers['Authorization'], 'Bearer tok_1');
+        expect(saved.id, '42');
+      },
+    );
 
-    test('create answered with 200 instead of 201 → BadResponseException',
-        () async {
-      final repo = _repo((_) async => http.Response('{}', 200));
+    test(
+      'create answered with 200 instead of 201 → BadResponseException',
+      () async {
+        final repo = _repo((_) async => http.Response('{}', 200));
 
-      await expectLater(repo.create(_draft), throwsA(isA<BadResponseException>()));
-    });
+        await expectLater(
+          repo.create(_draft),
+          throwsA(isA<BadResponseException>()),
+        );
+      },
+    );
 
     test('delete of a missing id: 404 → NotFoundException', () async {
       final repo = _repo((_) async => http.Response('"Not found"', 404));

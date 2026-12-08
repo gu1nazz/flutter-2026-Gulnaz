@@ -20,7 +20,9 @@ class WorkView extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
       children: [
-        Center(child: BookCover(url: work.coverUrl ?? book.coverUrl(), width: 140)),
+        Center(
+          child: BookCover(url: work.coverUrl ?? book.coverUrl(), width: 140),
+        ),
         const SizedBox(height: 16),
         Text(work.title, style: text.headlineSmall),
         Text(year == null ? book.authorLine : '${book.authorLine} · $year'),

@@ -2,10 +2,8 @@
 class WorkLink {
   const WorkLink({required this.title, required this.url});
 
-  factory WorkLink.fromJson(Map<String, dynamic> json) => WorkLink(
-        title: json['title'] as String,
-        url: json['url'] as String,
-      );
+  factory WorkLink.fromJson(Map<String, dynamic> json) =>
+      WorkLink(title: json['title'] as String, url: json['url'] as String);
 
   final String title;
   final String url;

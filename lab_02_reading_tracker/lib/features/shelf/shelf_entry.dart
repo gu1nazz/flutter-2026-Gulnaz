@@ -24,35 +24,35 @@ class ShelfEntry {
     this.title = '',
     this.author = '',
     this.coverId,
-  })  : id = '',
-        status = ReadingStatus.wantToRead,
-        pagesRead = 0,
-        totalPages = null,
-        rating = null,
-        review = null,
-        startedAt = null;
+  }) : id = '',
+       status = ReadingStatus.wantToRead,
+       pagesRead = 0,
+       totalPages = null,
+       rating = null,
+       review = null,
+       startedAt = null;
 
   factory ShelfEntry.fromJson(Map<String, dynamic> json) => ShelfEntry(
-        id: json['id'] as String,
-        bookKey: json['bookKey'] as String,
-        title: json['title'] as String,
-        author: json['author'] as String,
-        status: ReadingStatus.fromName(json['status'] as String),
-        pagesRead: (json['pagesRead'] as num).toInt(),
-        coverId: (json['coverId'] as num?)?.toInt(),
-        totalPages: (json['totalPages'] as num?)?.toInt(),
-        rating: (json['rating'] as num?)?.toInt(),
-        review: json['review'] as String?,
-        startedAt: _date(json['startedAt']),
-      );
+    id: json['id'] as String,
+    bookKey: json['bookKey'] as String,
+    title: json['title'] as String,
+    author: json['author'] as String,
+    status: ReadingStatus.fromName(json['status'] as String),
+    pagesRead: (json['pagesRead'] as num).toInt(),
+    coverId: (json['coverId'] as num?)?.toInt(),
+    totalPages: (json['totalPages'] as num?)?.toInt(),
+    rating: (json['rating'] as num?)?.toInt(),
+    review: json['review'] as String?,
+    startedAt: _date(json['startedAt']),
+  );
 
   /// ISO text (what we send) or Unix seconds (what MockAPI may generate).
   static DateTime? _date(Object? raw) => switch (raw) {
-        null => null,
-        final String s => DateTime.parse(s),
-        final num n => DateTime.fromMillisecondsSinceEpoch(n.toInt() * 1000),
-        _ => throw TypeError(),
-      };
+    null => null,
+    final String s => DateTime.parse(s),
+    final num n => DateTime.fromMillisecondsSinceEpoch(n.toInt() * 1000),
+    _ => throw TypeError(),
+  };
 
   final String id;
   final String bookKey;
@@ -71,29 +71,31 @@ class ShelfEntry {
   /// Derived value: 0.0–1.0, or null when the page count is unknown.
   /// Lives here, never in build().
   double? get progress => switch (totalPages) {
-        final total? when total > 0 => (pagesRead / total).clamp(0.0, 1.0),
-        _ => null,
-      };
+    final total? when total > 0 => (pagesRead / total).clamp(0.0, 1.0),
+    _ => null,
+  };
 
   Uri? get coverUrl => switch (coverId) {
-        final id? when id > 0 =>
-          Uri.https('covers.openlibrary.org', '/b/id/$id-S.jpg'),
-        _ => null,
-      };
+    final id? when id > 0 => Uri.https(
+      'covers.openlibrary.org',
+      '/b/id/$id-S.jpg',
+    ),
+    _ => null,
+  };
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'bookKey': bookKey,
-        'title': title,
-        'author': author,
-        'status': status.name,
-        'pagesRead': pagesRead,
-        'coverId': coverId,
-        'totalPages': totalPages,
-        'rating': rating,
-        'review': review,
-        'startedAt': startedAt?.toIso8601String(),
-      };
+    'id': id,
+    'bookKey': bookKey,
+    'title': title,
+    'author': author,
+    'status': status.name,
+    'pagesRead': pagesRead,
+    'coverId': coverId,
+    'totalPages': totalPages,
+    'rating': rating,
+    'review': review,
+    'startedAt': startedAt?.toIso8601String(),
+  };
 
   /// For POST: the server assigns the id.
   Map<String, dynamic> toCreateJson() => toJson()..remove('id');
@@ -108,20 +110,19 @@ class ShelfEntry {
     int? rating,
     String? review,
     DateTime? startedAt,
-  }) =>
-      ShelfEntry(
-        id: id ?? this.id,
-        bookKey: bookKey,
-        title: title ?? this.title,
-        author: author ?? this.author,
-        status: status ?? this.status,
-        pagesRead: pagesRead ?? this.pagesRead,
-        coverId: coverId,
-        totalPages: totalPages ?? this.totalPages,
-        rating: rating ?? this.rating,
-        review: review ?? this.review,
-        startedAt: startedAt ?? this.startedAt,
-      );
+  }) => ShelfEntry(
+    id: id ?? this.id,
+    bookKey: bookKey,
+    title: title ?? this.title,
+    author: author ?? this.author,
+    status: status ?? this.status,
+    pagesRead: pagesRead ?? this.pagesRead,
+    coverId: coverId,
+    totalPages: totalPages ?? this.totalPages,
+    rating: rating ?? this.rating,
+    review: review ?? this.review,
+    startedAt: startedAt ?? this.startedAt,
+  );
 
   @override
   bool operator ==(Object other) => other is ShelfEntry && other.id == id;
