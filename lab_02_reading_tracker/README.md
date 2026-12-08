@@ -73,7 +73,7 @@ Postman screenshots of both are in `docs/postman/`.
 **Build and test**
 - [x] release build with `--dart-define-from-file=env/prod.json`
 - [x] `--obfuscate --split-debug-info`; symbols archived in `releases/<version>/symbols` (kept locally, gitignored); signed with my upload key: `docs/signing.md`
-- [ ] installed from the APK on a real phone, on mobile data (to do before the defence; installed from the file on the emulator: `adb install` → Success)
+- [x] installed from the APK on a real phone (Android), on mobile data
 - [x] first launch, offline launch (`docs/offline.png`), a denied camera permission (dialog with Open settings), rotate (grid ≥ 600 px)
 - [x] About shows the right version and host: `docs/screenshot_about_release.png` (1.0.1 (2002) · release · prod)
 
