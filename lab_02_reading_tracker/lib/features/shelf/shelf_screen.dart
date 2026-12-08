@@ -18,8 +18,9 @@ class ShelfScreen extends StatelessWidget {
       Routes.form,
       arguments: const ShelfEntry.draft(),
     );
-    if (saved is! ShelfEntry)
-      return; // back without saving // the user went back without saving
+    if (saved is! ShelfEntry) {
+      return; // the user went back without saving
+    }
     messenger.showSnackBar(SnackBar(content: Text('Added "${saved.title}"')));
   }
 
