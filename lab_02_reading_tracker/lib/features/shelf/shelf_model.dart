@@ -8,7 +8,7 @@ import 'shelf_repository.dart';
 /// My shelf's state. Takes the repository through the constructor; knows
 /// nothing about BuildContext, SnackBar, Navigator or mounted.
 class ShelfModel extends ChangeNotifier {
-  ShelfModel(this._repo, {ReadingStatus? filter}) : _filter = filter;
+  ShelfModel(this._repo, {this._filter});
 
   final ShelfRepository _repo;
 

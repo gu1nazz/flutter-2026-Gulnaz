@@ -78,7 +78,7 @@ class FakeCatalogueRepository implements CatalogueRepository {
       title: book.title,
       description: 'A fake description of ${book.title}, for the demo mode.',
       subjects: const ['Fiction', 'Classics'],
-      covers: [if (book.coverId case final id?) id],
+      covers: [?book.coverId],
       links: const [
         WorkLink(title: 'Open Library', url: 'https://openlibrary.org'),
       ],
