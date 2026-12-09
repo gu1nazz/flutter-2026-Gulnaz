@@ -45,8 +45,6 @@ class _LoginScreenState extends State<LoginScreen> {
     final messenger = ScaffoldMessenger.of(context);
 
     try {
-      // The token goes to secure storage; the app then opens the shelf,
-      // and every request to it carries "Authorization: Bearer …".
       await auth.login(_email.text.trim(), _password.text);
     } on InvalidCredentialsException {
       messenger.showSnackBar(

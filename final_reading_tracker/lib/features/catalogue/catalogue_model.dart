@@ -6,8 +6,6 @@ import '../../core/api/api_exception.dart';
 import 'book_summary.dart';
 import 'catalogue_repository.dart';
 
-/// The catalogue's state: query, items, loading, error, fromCache.
-/// No BuildContext, no SnackBar, no Navigator — a plain object a test can drive.
 class CatalogueModel extends ChangeNotifier {
   CatalogueModel(
     this._repo, {
@@ -27,13 +25,10 @@ class CatalogueModel extends ChangeNotifier {
 
   Timer? _debounce;
 
-  /// Every load gets a number; an answer that is not the newest is ignored,
-  /// so a slow old search never overwrites a newer one.
   int _generation = 0;
 
   bool get isEmpty => !loading && error == null && items.isEmpty;
 
-  /// Called on every keystroke: the request goes out 400 ms after the last one.
   void onQueryChanged(String q) {
     query = q;
     _debounce?.cancel();
@@ -71,7 +66,6 @@ class CatalogueModel extends ChangeNotifier {
     }
   }
 
-  /// Empty state action: back to the starting search.
   Future<void> reset() {
     query = initialQuery;
     return load();

@@ -1,8 +1,5 @@
 import 'reading_status.dart';
 
-/// One book on my shelf — the collection, stored on MockAPI (full CRUD).
-/// Immutable: final fields, const constructor, copyWith; toJson/fromJson
-/// round-trip.
 class ShelfEntry {
   const ShelfEntry({
     required this.id,
@@ -18,7 +15,6 @@ class ShelfEntry {
     this.startedAt,
   });
 
-  /// A new entry before the server gave it an id.
   const ShelfEntry.draft({
     this.bookKey = '',
     this.title = '',
@@ -46,7 +42,6 @@ class ShelfEntry {
     startedAt: _date(json['startedAt']),
   );
 
-  /// ISO text (what we send) or Unix seconds (what MockAPI may generate).
   static DateTime? _date(Object? raw) => switch (raw) {
     null => null,
     final String s => DateTime.parse(s),
@@ -68,8 +63,6 @@ class ShelfEntry {
 
   bool get isNew => id.isEmpty;
 
-  /// Derived value: 0.0–1.0, or null when the page count is unknown.
-  /// Lives here, never in build().
   double? get progress => switch (totalPages) {
     final total? when total > 0 => (pagesRead / total).clamp(0.0, 1.0),
     _ => null,

@@ -5,8 +5,6 @@ import 'package:path_provider/path_provider.dart';
 
 import 'book_summary.dart';
 
-/// The last good search, in Documents (survives restarts; Temporary does not).
-/// The directory is injectable so tests can use a temp folder.
 class CatalogueCache {
   CatalogueCache([Future<Directory> Function()? directory])
     : _directory = directory ?? getApplicationDocumentsDirectory;
@@ -28,7 +26,6 @@ class CatalogueCache {
     );
   }
 
-  /// null when nothing was saved yet, or the file cannot be read.
   Future<List<BookSummary>?> load() async {
     final file = await _file();
     if (!await file.exists()) return null;

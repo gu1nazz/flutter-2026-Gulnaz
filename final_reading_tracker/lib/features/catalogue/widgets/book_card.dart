@@ -5,7 +5,6 @@ import '../book_summary.dart';
 import 'book_cover.dart';
 import 'on_shelf_mark.dart';
 
-/// One cell of the catalogue grid (tablets, landscape, ≥ 600 px).
 class BookCard extends StatelessWidget {
   const BookCard({required this.book, super.key});
 

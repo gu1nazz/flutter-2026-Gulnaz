@@ -3,8 +3,6 @@ import 'reading_status.dart';
 import 'shelf_entry.dart';
 import 'shelf_repository.dart';
 
-/// An in-memory shelf: deterministic ids, can fail on demand.
-/// Used by the tests and by `--dart-define=USE_FAKES=true`.
 class FakeShelfRepository implements ShelfRepository {
   FakeShelfRepository({
     this.fail = false,
@@ -13,11 +11,8 @@ class FakeShelfRepository implements ShelfRepository {
     List<ShelfEntry>? seed,
   }) : _items = [...(seed ?? _seed)];
 
-  /// true → every call throws [failure].
   bool fail;
 
-  /// What a failing call throws: NoConnection by default, or e.g.
-  /// ServerException(503) for a widget test.
   ApiException failure;
   Duration delay;
 

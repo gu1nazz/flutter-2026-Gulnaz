@@ -1,5 +1,3 @@
-/// One row of an Open Library search (`/search.json` → `docs[]`).
-/// Immutable: final fields, const constructor, copyWith.
 class BookSummary {
   const BookSummary({
     required this.key,
@@ -10,9 +8,6 @@ class BookSummary {
     this.editionCount,
   });
 
-  /// The JSON sends numbers as `num`; we convert. Optional fields are `T?`.
-  /// A wrong type throws TypeError here, and the repository turns it into
-  /// BadResponseException with the field in the message.
   factory BookSummary.fromJson(Map<String, dynamic> json) => BookSummary(
     key: json['key'] as String,
     title: json['title'] as String,
@@ -25,7 +20,6 @@ class BookSummary {
     editionCount: (json['edition_count'] as num?)?.toInt(),
   );
 
-  /// `/works/OL893415W`
   final String key;
   final String title;
   final List<String> authors;
@@ -33,11 +27,9 @@ class BookSummary {
   final int? coverId;
   final int? editionCount;
 
-  /// Derived values live in the model, never in build().
   String get authorLine =>
       authors.isEmpty ? 'Unknown author' : authors.join(', ');
 
-  /// `https://covers.openlibrary.org/b/id/<id>-M.jpg`, or null without a cover.
   Uri? coverUrl({String size = 'M'}) => switch (coverId) {
     final id? when id > 0 => Uri.https(
       'covers.openlibrary.org',

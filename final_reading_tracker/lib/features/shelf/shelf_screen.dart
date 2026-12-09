@@ -5,7 +5,6 @@ import 'shelf_entry.dart';
 import 'widgets/shelf_body.dart';
 import 'widgets/status_filter_row.dart';
 
-/// My shelf: the collection from MockAPI with create / edit / delete.
 class ShelfScreen extends StatelessWidget {
   const ShelfScreen({required this.onFindBooks, super.key});
 
@@ -19,7 +18,7 @@ class ShelfScreen extends StatelessWidget {
       arguments: const ShelfEntry.draft(),
     );
     if (saved is! ShelfEntry) {
-      return; // the user went back without saving
+      return;
     }
     messenger.showSnackBar(SnackBar(content: Text('Added "${saved.title}"')));
   }

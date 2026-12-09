@@ -1,5 +1,3 @@
-/// `{"author": {"key": "/authors/OL79034A"}, "type": {"key": "/type/author_role"}}`
-/// — two levels of nesting, read with pattern matching instead of `!`.
 class AuthorRef {
   const AuthorRef({required this.key});
 
@@ -8,7 +6,6 @@ class AuthorRef {
     _ => throw TypeError(),
   };
 
-  /// `/authors/OL79034A`
   final String key;
 
   Uri get webUrl => Uri.https('openlibrary.org', key);

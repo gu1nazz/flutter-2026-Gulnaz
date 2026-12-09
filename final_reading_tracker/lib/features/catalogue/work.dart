@@ -1,8 +1,6 @@
 import 'author_ref.dart';
 import 'work_link.dart';
 
-/// One work from Open Library (`/works/OL893415W.json`): the detail screen.
-/// Nested objects (links, authors) are parsed by their own fromJson.
 class Work {
   const Work({
     required this.key,
@@ -22,7 +20,7 @@ class Work {
       for (final s in (json['subjects'] as List<dynamic>?) ?? const [])
         s as String,
     ],
-    // Open Library uses -1 for "no cover".
+
     covers: [
       for (final c in (json['covers'] as List<dynamic>?) ?? const [])
         (c as num).toInt(),
@@ -37,8 +35,6 @@ class Work {
     ],
   );
 
-  /// The API sends either a plain String or `{"type": "/type/text",
-  /// "value": "…"}` for the same field.
   static String? _description(Object? raw) => switch (raw) {
     final String s => s,
     {'value': final String v} => v,
@@ -53,7 +49,6 @@ class Work {
   final List<WorkLink> links;
   final List<AuthorRef> authors;
 
-  /// The page of this work on the website.
   Uri get webUrl => Uri.https('openlibrary.org', key);
 
   Uri? get coverUrl => covers.isEmpty

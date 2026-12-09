@@ -1,4 +1,3 @@
-/// `{"title": "Wikipedia", "url": "https://…", "type": {"key": "/type/link"}}`
 class WorkLink {
   const WorkLink({required this.title, required this.url});
 

@@ -3,13 +3,11 @@ import '../../core/api/api_exception.dart';
 import 'shelf_entry.dart';
 import 'shelf_repository.dart';
 
-/// My shelf on MockAPI: GET / POST (201) / PUT / DELETE (200 or 204).
 class HttpShelfRepository implements ShelfRepository {
   HttpShelfRepository(this._api, {required this.path});
 
   final ApiClient _api;
 
-  /// e.g. `/api/v1/shelf` — from Env, never typed here.
   final String path;
 
   @override
@@ -48,7 +46,6 @@ class HttpShelfRepository implements ShelfRepository {
   ShelfEntry _entry(Object? json) =>
       ShelfEntry.fromJson(json as Map<String, dynamic>);
 
-  /// A failed cast → BadResponseException naming the resource and field type.
   T _parse<T>(String where, T Function() parse) {
     try {
       return parse();

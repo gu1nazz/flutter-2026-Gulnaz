@@ -5,8 +5,6 @@ import 'catalogue_repository.dart';
 import 'work.dart';
 import 'work_link.dart';
 
-/// Deterministic, offline, and able to fail on demand.
-/// Used by the tests and by `--dart-define=USE_FAKES=true`.
 class FakeCatalogueRepository implements CatalogueRepository {
   FakeCatalogueRepository({
     this.fail = false,
@@ -14,11 +12,8 @@ class FakeCatalogueRepository implements CatalogueRepository {
     this.delay = Duration.zero,
   });
 
-  /// true → every call throws [failure].
   bool fail;
 
-  /// What a failing call throws: NoConnection by default, or e.g.
-  /// ServerException(503) for a widget test.
   ApiException failure;
   Duration delay;
 

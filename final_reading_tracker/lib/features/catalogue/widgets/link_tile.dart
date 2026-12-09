@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// Opens an https: link in the browser; the bool from launchUrl is checked.
 class LinkTile extends StatelessWidget {
   const LinkTile({required this.title, required this.uri, super.key});
 
   final String title;
 
-  /// null when the server sent a link we could not parse.
   final Uri? uri;
 
   Future<void> _open(BuildContext context, Uri u) async {

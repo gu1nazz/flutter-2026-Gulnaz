@@ -4,8 +4,6 @@ import '../book_summary.dart';
 import 'book_card.dart';
 import 'book_tile.dart';
 
-/// A list on a phone, a grid from 600 px — decided by the space we are given
-/// (LayoutBuilder), not by the device.
 class BookList extends StatelessWidget {
   const BookList({required this.books, super.key});
 
@@ -19,7 +17,6 @@ class BookList extends StatelessWidget {
       builder: (context, constraints) {
         if (constraints.maxWidth >= breakpoint) {
           return GridView.builder(
-            // Always scrollable, so pull-to-refresh works with few items.
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.all(12),
             gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(

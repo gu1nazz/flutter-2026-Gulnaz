@@ -5,9 +5,6 @@ import 'package:flutter/material.dart';
 import '../api/api_exception.dart';
 import 'message_view.dart';
 
-/// One error view for every list in the app. The switch is exhaustive:
-/// ApiException is sealed, so there is no `default` — a new subclass does
-/// not compile until it has a message here.
 class ApiErrorView extends StatelessWidget {
   const ApiErrorView({
     required this.error,
@@ -19,7 +16,6 @@ class ApiErrorView extends StatelessWidget {
   final ApiException error;
   final VoidCallback onRetry;
 
-  /// Called on 401: the screen decides how to go back to login.
   final VoidCallback? onSignIn;
 
   @override
@@ -62,7 +58,6 @@ class ApiErrorView extends StatelessWidget {
   }
 
   Widget _badResponse(String? detail) {
-    // The user gets a short sentence; the developer gets the field.
     log('bad response: $detail', name: 'ui');
     return MessageView(
       icon: Icons.error_outline,

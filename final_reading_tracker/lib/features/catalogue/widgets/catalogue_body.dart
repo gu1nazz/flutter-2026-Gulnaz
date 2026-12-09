@@ -8,11 +8,9 @@ import '../../../core/widgets/stale_banner.dart';
 import '../catalogue_model.dart';
 import 'book_list.dart';
 
-/// The four states: loading · error with Retry · empty with an action · data.
 class CatalogueBody extends StatelessWidget {
   const CatalogueBody({required this.onClearSearch, super.key});
 
-  /// The screen owns the text field, so it clears it.
   final VoidCallback onClearSearch;
 
   @override

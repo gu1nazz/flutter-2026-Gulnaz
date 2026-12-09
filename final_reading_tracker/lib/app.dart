@@ -13,8 +13,6 @@ import 'features/shelf/shelf_entry.dart';
 import 'features/shelf/shelf_form_screen.dart';
 import 'features/stats/stats_screen.dart';
 
-/// The first screen depends on the stored token: login or the app.
-/// Signing out (or a 401) clears it and the login screen comes back.
 class App extends StatelessWidget {
   const App({super.key});
 

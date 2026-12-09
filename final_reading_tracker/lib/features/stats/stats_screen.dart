@@ -9,8 +9,6 @@ import '../shelf/reading_status.dart';
 import '../shelf/shelf_model.dart';
 import 'reading_stats.dart';
 
-/// Statistics of my shelf. Reads the same ShelfModel as the shelf screen,
-/// so it never sends a request of its own; Retry reloads the shelf.
 class StatsScreen extends StatelessWidget {
   const StatsScreen({super.key});
 
@@ -42,7 +40,6 @@ class StatsScreen extends StatelessWidget {
   }
 }
 
-/// One card per number: a column on a phone, three columns from 600 px.
 class StatsGrid extends StatelessWidget {
   const StatsGrid({required this.stats, super.key});
 
@@ -64,8 +61,6 @@ class StatsGrid extends StatelessWidget {
         final wide = constraints.maxWidth >= breakpoint;
         return GridView(
           padding: const EdgeInsets.all(16),
-          // A fixed height per card, not an aspect ratio: the text fits on
-          // every width, and FittedBox keeps it inside with the largest font.
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: wide ? 3 : 1,
             mainAxisExtent: 112,

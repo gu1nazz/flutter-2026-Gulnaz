@@ -5,7 +5,6 @@ import '../work.dart';
 import 'book_cover.dart';
 import 'link_tile.dart';
 
-/// The detail content: cover, title, author, description, subjects, links.
 class WorkView extends StatelessWidget {
   const WorkView({required this.work, required this.book, super.key});
 

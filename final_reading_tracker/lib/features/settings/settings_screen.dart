@@ -11,8 +11,8 @@ class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
   void _setFilter(BuildContext context, ReadingStatus? f) {
-    context.read<SettingsModel>().setDefaultFilter(f); // survives a restart
-    context.read<ShelfModel>().setFilter(f); // applies now
+    context.read<SettingsModel>().setDefaultFilter(f);
+    context.read<ShelfModel>().setFilter(f);
   }
 
   @override
@@ -61,7 +61,6 @@ class SettingsScreen extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.logout),
             title: const Text('Sign out'),
-            // Deletes the token; the app shows the login screen.
             onTap: () => context.read<AuthModel>().logout(),
           ),
         ],

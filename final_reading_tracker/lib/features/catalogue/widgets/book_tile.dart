@@ -5,7 +5,6 @@ import '../book_summary.dart';
 import 'book_cover.dart';
 import 'on_shelf_mark.dart';
 
-/// One row of the catalogue list (phones).
 class BookTile extends StatelessWidget {
   const BookTile({required this.book, super.key});
 

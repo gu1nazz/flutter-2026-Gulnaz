@@ -8,12 +8,9 @@ import 'shelf_entry.dart';
 import 'shelf_model.dart';
 import 'shelf_validators.dart';
 
-/// Create and edit, one screen. Returns the saved entry through pop;
-/// a dirty form asks before leaving, a clean one does not, Save never asks.
 class ShelfFormScreen extends StatefulWidget {
   const ShelfFormScreen({required this.entry, super.key});
 
-  /// A draft (id == '') to create, or an existing entry to edit.
   final ShelfEntry entry;
 
   @override
@@ -23,7 +20,6 @@ class ShelfFormScreen extends StatefulWidget {
 class _ShelfFormScreenState extends State<ShelfFormScreen> {
   final _formKey = GlobalKey<FormState>();
 
-  // Created once, in State — and disposed.
   late final _title = TextEditingController(text: widget.entry.title);
   late final _author = TextEditingController(text: widget.entry.author);
   late final _pagesRead = TextEditingController(
@@ -81,7 +77,7 @@ class _ShelfFormScreenState extends State<ShelfFormScreen> {
       firstDate: DateTime(1950),
       lastDate: DateTime.now(),
     );
-    if (picked == null || !mounted) return; // Cancel → nothing changes
+    if (picked == null || !mounted) return;
     setState(() {
       _startedAt = picked;
       _date.text = _format(picked);

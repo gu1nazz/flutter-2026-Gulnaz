@@ -7,7 +7,6 @@ import '../../catalogue/widgets/book_cover.dart';
 import '../shelf_entry.dart';
 import '../shelf_model.dart';
 
-/// One book on my shelf. Swipe to delete — asks first; tap to edit.
 class ShelfTile extends StatelessWidget {
   const ShelfTile({required this.entry, super.key});
 
@@ -36,10 +35,10 @@ class ShelfTile extends StatelessWidget {
     if (yes != true) return false;
     try {
       await model.delete(entry.id);
-      return true; // the server said yes → the row goes
+      return true;
     } on ApiException catch (e) {
       messenger.showSnackBar(SnackBar(content: Text('Not deleted: $e')));
-      return false; // the row comes back
+      return false;
     }
   }
 

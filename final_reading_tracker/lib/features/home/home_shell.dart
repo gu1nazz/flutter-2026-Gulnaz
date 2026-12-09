@@ -8,7 +8,6 @@ import '../shelf/shelf_model.dart';
 import '../shelf/shelf_screen.dart';
 import 'shelf_badge.dart';
 
-/// Books · My shelf · Settings. IndexedStack keeps each tab's state.
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
 
@@ -22,8 +21,6 @@ class _HomeShellState extends State<HomeShell> {
   @override
   void initState() {
     super.initState();
-    // Signed in → load both lists (the shelf with the Bearer token).
-    // After the first frame: notifyListeners during a build is an error.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       context.read<CatalogueModel>().load();

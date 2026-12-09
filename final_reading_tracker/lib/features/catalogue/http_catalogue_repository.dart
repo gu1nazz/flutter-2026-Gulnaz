@@ -5,8 +5,6 @@ import 'catalogue_cache.dart';
 import 'catalogue_repository.dart';
 import 'work.dart';
 
-/// Open Library, read-only. Turns JSON into models and a failed cast into
-/// BadResponseException; keeps the last good list for offline.
 class HttpCatalogueRepository implements CatalogueRepository {
   HttpCatalogueRepository(this._api, this._cache);
 
@@ -50,8 +48,6 @@ class HttpCatalogueRepository implements CatalogueRepository {
     );
   }
 
-  /// A cast that fails inside fromJson becomes BadResponseException with the
-  /// resource and the error (which names the field type) in its message.
   T _parse<T>(String where, T Function() parse) {
     try {
       return parse();

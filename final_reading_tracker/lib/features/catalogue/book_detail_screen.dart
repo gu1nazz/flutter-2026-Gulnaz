@@ -11,7 +11,6 @@ import 'catalogue_repository.dart';
 import 'work.dart';
 import 'widgets/work_view.dart';
 
-/// Everything about one book, and "Add to my shelf".
 class BookDetailScreen extends StatefulWidget {
   const BookDetailScreen({required this.book, super.key});
 
@@ -22,9 +21,6 @@ class BookDetailScreen extends StatefulWidget {
 }
 
 class _BookDetailScreenState extends State<BookDetailScreen> {
-  // The Future is a field, created once — not in build(). FutureBuilder
-  // stops listening when the screen is popped mid-flight, so leaving during
-  // a load leaves the console clean (no setState after dispose).
   late Future<Work> _work;
 
   @override
@@ -51,7 +47,7 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
         coverId: b.coverId,
       ),
     );
-    if (saved is! ShelfEntry) return; // back without saving
+    if (saved is! ShelfEntry) return;
     messenger.showSnackBar(
       SnackBar(content: Text('"${saved.title}" is on your shelf')),
     );
@@ -64,7 +60,6 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
       body: FutureBuilder<Work>(
         future: _work,
         builder: (context, snapshot) => switch (snapshot) {
-          // A retry keeps the old error in the snapshot: waiting comes first.
           AsyncSnapshot(connectionState: != ConnectionState.done) =>
             const LoadingView(),
           AsyncSnapshot(hasData: true, :final data?) => WorkView(

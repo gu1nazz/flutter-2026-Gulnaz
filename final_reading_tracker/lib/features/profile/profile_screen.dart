@@ -19,19 +19,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
   final _picker = ImagePicker();
   bool _busy = false;
 
-  /// Gallery: no runtime permission needed (the system picker).
   Future<void> _choosePhoto() async {
     final picked = await _picker.pickImage(
       source: ImageSource.gallery,
       maxWidth: 1024,
       imageQuality: 85,
     );
-    if (picked == null) return; // Cancel → null, nothing to do
+    if (picked == null) return;
     if (!mounted) return;
     await _keep(picked);
   }
 
-  /// Camera: ask at the moment of the tap — never in initState.
   Future<void> _takePhoto() async {
     final status = await Permission.camera.request();
     if (!mounted) return;
@@ -59,8 +57,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
-  /// Copy into Documents as avatar.jpg and remember the path in prefs,
-  /// so the photo survives a restart.
   Future<void> _keep(XFile picked) async {
     final settings = context.read<SettingsModel>();
     setState(() => _busy = true);
@@ -68,8 +64,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       final dir = await getApplicationDocumentsDirectory();
       final path = '${dir.path}/avatar.jpg';
       await File(picked.path).copy(path);
-      // Same path as the old photo → drop the cached image, or the old
-      // one stays on screen.
+
       await FileImage(File(path)).evict();
       await settings.setAvatarPath(path);
     } finally {
@@ -77,7 +72,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
-  /// Our own dialog for the "never ask again" state.
   Future<void> _showOpenSettingsDialog() async {
     final open = await showDialog<bool>(
       context: context,

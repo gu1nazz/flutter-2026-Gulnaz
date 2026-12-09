@@ -4,8 +4,6 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../core/env.dart';
 
-/// "Which build am I holding?" — version, build number, mode, environment
-/// and host, in one place.
 class AboutScreen extends StatefulWidget {
   const AboutScreen({super.key});
 

@@ -5,8 +5,6 @@ import 'reading_status.dart';
 import 'shelf_entry.dart';
 import 'shelf_repository.dart';
 
-/// My shelf's state. Takes the repository through the constructor; knows
-/// nothing about BuildContext, SnackBar, Navigator or mounted.
 class ShelfModel extends ChangeNotifier {
   ShelfModel(this._repo, {this._filter});
 
@@ -16,19 +14,14 @@ class ShelfModel extends ChangeNotifier {
   ApiException? error;
   bool loading = false;
 
-  /// true while a create/update/delete is in flight: buttons are disabled,
-  /// so a double tap sends one request.
   bool saving = false;
 
   ReadingStatus? _filter;
 
-  /// Everything the server returned, in the server's order.
   List<ShelfEntry> get items => _items;
 
   ReadingStatus? get filter => _filter;
 
-  /// What the list shows: filtered by status and sorted by title — a new
-  /// list every time, the server's list is never mutated in place.
   List<ShelfEntry> get visible {
     final f = _filter;
     return [
@@ -37,10 +30,8 @@ class ShelfModel extends ChangeNotifier {
     ]..sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
   }
 
-  /// For the badge on the navigation bar (watched with select).
   int get count => _items.length;
 
-  /// The join with the catalogue: is this Open Library work on my shelf?
   bool hasBook(String bookKey) => _items.any((e) => e.bookKey == bookKey);
 
   int get readingCount =>
@@ -65,10 +56,8 @@ class ShelfModel extends ChangeNotifier {
     }
   }
 
-  /// Create or update. Returns what the SERVER saved; the list shows the
-  /// server's answer, not a local guess. Throws ApiException to the form.
   Future<ShelfEntry?> save(ShelfEntry entry) async {
-    if (saving) return null; // a second tap while in flight: ignored
+    if (saving) return null;
     saving = true;
     notifyListeners();
     try {
@@ -86,7 +75,6 @@ class ShelfModel extends ChangeNotifier {
     }
   }
 
-  /// Removed from the list only after the server said yes.
   Future<void> delete(String id) async {
     saving = true;
     notifyListeners();

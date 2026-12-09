@@ -18,12 +18,9 @@ import 'features/shelf/http_shelf_repository.dart';
 import 'features/shelf/shelf_model.dart';
 import 'features/shelf/shelf_repository.dart';
 
-/// The composition root: the ONLY file that names an Http… class.
-/// Everything else receives its dependencies through the constructor.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Settings from disk before the first frame: no flash of the wrong theme.
   final prefs = SharedPreferencesAsync();
   final dark = await prefs.getBool(SettingsModel.darkKey) ?? false;
   final filter = SettingsModel.parseFilter(
@@ -32,16 +29,13 @@ Future<void> main() async {
   final avatar = await prefs.getString(SettingsModel.avatarKey);
 
   const store = SecureStore();
-  // iOS keeps the Keychain after an uninstall: forget a token left over
-  // from a previous install.
+
   if (await prefs.getBool('installed') == null) {
     await store.clear();
     await prefs.setBool('installed', true);
   }
   final token = await store.readToken();
 
-  // One http.Client, two ApiClients: the public catalogue without a token,
-  // my shelf with it. With USE_FAKES no network object is even created.
   final CatalogueRepository catalogue;
   final ShelfRepository shelf;
   if (Env.useFakes) {

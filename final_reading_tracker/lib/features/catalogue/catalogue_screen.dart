@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import 'catalogue_model.dart';
 import 'widgets/catalogue_body.dart';
 
-/// Search Open Library. Typing is debounced in the model; Done searches now.
 class CatalogueScreen extends StatefulWidget {
   const CatalogueScreen({super.key});
 

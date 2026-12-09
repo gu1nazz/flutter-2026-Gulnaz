@@ -8,11 +8,9 @@ import '../../auth/auth_model.dart';
 import '../shelf_model.dart';
 import 'shelf_tile.dart';
 
-/// The four states, through the same shared views as the catalogue.
 class ShelfBody extends StatelessWidget {
   const ShelfBody({required this.onFindBooks, super.key});
 
-  /// Empty shelf → the right action: go and find a book.
   final VoidCallback onFindBooks;
 
   @override
@@ -23,7 +21,6 @@ class ShelfBody extends StatelessWidget {
       return ApiErrorView(
         error: e,
         onRetry: m.load,
-        // A 401 sends the user back to login.
         onSignIn: () => context.read<AuthModel?>()?.logout(),
       );
     }
@@ -39,7 +36,6 @@ class ShelfBody extends StatelessWidget {
     }
     final visible = m.visible;
     if (visible.isEmpty) {
-      // Empty because of the filter, not because the shelf is empty.
       return MessageView(
         icon: Icons.filter_alt_off,
         title: 'No books with this status',

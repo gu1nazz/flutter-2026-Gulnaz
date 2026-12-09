@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Icon, title, optional subtitle and optional action — every error and
-/// empty view in the app is built from this one.
 class MessageView extends StatelessWidget {
   const MessageView({
     required this.icon,
