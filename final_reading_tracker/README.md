@@ -6,6 +6,9 @@ Find books in Open Library and keep your own shelf of them: what you want to rea
 
 | ![list](docs/list.png) | ![offline](docs/offline.png) |
 |---|---|
+| ![on your shelf](docs/on_shelf.png) | ![statistics](docs/stats.png) |
+
+**Demo (2 minutes, release 1.1.0):** [docs/demo.mp4](docs/demo.mp4) - sign in, search, add a book, the "On your shelf" mark, edit, statistics, dark mode, About.
 
 ## Run it
 
@@ -27,7 +30,7 @@ Login is fake: any email and a password of 8+ characters.
 - `core/api/`: ApiClient with Uri.https, a 10 s timeout, the Bearer token from secure storage, and a sealed ApiException (6 subclasses)
 - repositories behind `abstract interface class`; an Http… and a Fake… for each; only `main.dart` names Http…
 - storage: shared_preferences (dark mode, default filter, photo path), secure storage (token), file cache in Documents (last search)
-- `flutter test`: 46 tests covering models, MockClient error mapping, models with fakes, validators, and 2 widget tests
+- `flutter test`: 46 tests covering models, MockClient error mapping, models with fakes, validators, and widget tests for every feature and the auth gate
 
 ## APIs
 
